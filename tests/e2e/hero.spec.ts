@@ -13,13 +13,13 @@ for (const [width, height] of [[1440,900], [768,1259], [390,991], [360,800], [32
     await page.goto('/');
     await page.evaluate(async () => {
       await document.fonts.ready;
-      await Promise.all([...document.images].map(image => image.decode()));
+      await document.querySelector<HTMLImageElement>('#field img')!.decode();
     });
     await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName('Udit Agarwal.');
-    await expect(page.getByRole('img')).toBeVisible();
+    await expect(page.locator('#field img')).toBeVisible();
     const target = artwork.get(width);
     if (target) {
-      const box = await page.getByRole('img').boundingBox();
+      const box = await page.locator('#field img').boundingBox();
       for (const key of ['x', 'y', 'width', 'height'] as const) {
         expect(Math.abs(box![key] - target[key]), key).toBeLessThan(2);
       }
@@ -28,26 +28,31 @@ for (const [width, height] of [[1440,900], [768,1259], [390,991], [360,800], [32
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     const fonts = await page.evaluate(() => Array.from(document.fonts, f => f.status === 'loaded' ? f.family : ''));
     expect(fonts).toEqual(expect.arrayContaining(['Manrope', 'Newsreader', 'IBM Plex Mono']));
-    await page.screenshot({path: 'test-results/review/origin-' + width + '.png',fullPage:true});
+    await page.screenshot({path: 'test-results/review/origin-' + width + '.png',fullPage:false});
     await page.locator('html').evaluate(el => el.style.fontSize = '200%');
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
   });
 }
 
-test('public preview only links to available sections', async ({page}) => {
-  await page.goto('/');
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content',/noindex/);
-  await expect(page.locator('#preview')).toContainText('still in development');
-  for(const anchor of await page.locator('a').all()){
-    const href=await anchor.getAttribute('href');
-    if(href==='/')continue;
-    expect(href).toMatch(/^#(main|field|preview)$/);
-    await expect(page.locator(href!)).toHaveCount(1);
-  }
+test('mobile menu takes focus to a chapter', async ({page}) => {
   await page.setViewportSize({width:390,height:844});
+  await page.goto('/');
   await page.locator('#menu').click();
-  await page.locator('dialog a[href="#preview"]').click();
+  await page.locator('dialog summary').click();
+  await page.locator('dialog a[href="#intelligence"]').click();
   await expect(page.locator('dialog')).not.toBeVisible();
-  await expect(page.locator('#preview')).toBeInViewport();
-  await expect(page.locator('#preview')).toBeFocused();
+  await expect(page.locator('#intelligence')).toBeInViewport();
+  await expect(page.locator('#intelligence')).toBeFocused();
+});
+
+test('short laptop viewport keeps the primary actions and artwork above the rail', async ({page}) => {
+  await page.setViewportSize({width:1280,height:720});
+  await page.goto('/');
+  await page.evaluate(() => document.fonts.ready);
+  const rail = await page.locator('.rail').boundingBox();
+  for (const element of await page.locator('#field img, .actions a').all()) {
+    const box = await element.boundingBox();
+    expect(box!.y + box!.height).toBeLessThanOrEqual(rail!.y);
+  }
+  await page.screenshot({path:'test-results/review/origin-1280.png'});
 });

@@ -1,4 +1,5 @@
 ---
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
 import X from '@lucide/astro/icons/x';
 import MenuLinks from './MenuLinks.astro';
 import Motion from '../interactive/Motion.astro';
@@ -9,13 +10,13 @@ import { profile } from '../../data/profile';
   <div class="bar wrap">
     <a href="/" class="mark" aria-label={`ua. — ${profile.name} home`}>ua<span>.</span></a>
     <nav aria-label="Primary">
-      {navigation.slice(0,2).map(({ href, label }) =>
-        <a class="nav-link" href={href}>{label}</a>
+      {navigation.slice(0,4).map(({ href, label }) =>
+        <a class="nav-link" href={href} aria-current={Astro.url.pathname===href?'page':Astro.url.pathname.startsWith(href)?'location':undefined}>{label}</a>
       )}
     </nav>
     <div class="tools">
       <Motion />
-      <a class="preview" href="#preview">Early preview</a>
+      <a class="preview" href="/resume/">Résumé<ArrowUpRight class="arrow" aria-hidden="true"/></a>
       <button type="button" id="menu" aria-haspopup="dialog" aria-controls="mobile-menu">
         Menu<span class="bars" aria-hidden="true"></span>
       </button>
@@ -48,7 +49,7 @@ import { profile } from '../../data/profile';
     if (event.target instanceof Element && event.target.closest('a')) dialog.close();
   });
   dialog.addEventListener('close', () => {
-    if (menuVisible() && !document.activeElement?.matches('#main,#field,#preview')) trigger.focus({ preventScroll: true });
+    if (menuVisible() && document.activeElement===document.body) trigger.focus({ preventScroll: true });
   });
 </script>
 <style>
@@ -65,12 +66,12 @@ import { profile } from '../../data/profile';
   .preview { height: 3rem; padding-inline: 1rem; font: 600 var(--button-size) var(--ui); gap: .5rem; border: 1px solid var(--border-functional); border-radius: var(--radius-action); }
   .preview:hover { border-color: var(--accent-primary); }
   .nav-link { padding-inline: .6875rem; margin-inline: -.6875rem; letter-spacing: .01em; }
-  .nav-link:hover { text-decoration: underline; text-underline-offset: .4em; }
+  .nav-link[aria-current], .nav-link:hover { text-decoration: underline; text-underline-offset: .4em; }
   dialog, .fallback { color: var(--text-primary); background: var(--background); padding: 0 var(--edge) 2rem; }
   dialog { border: 0; width: 100%; max-width: none; height: 100dvh; max-height: 100dvh; margin: 0; }
   dialog::backdrop { background: var(--background); }
   .fallback { position: absolute; inset: 100% 0 auto; overflow: auto; max-height: calc(100dvh - var(--header)); }
-  @media (scripting: none) { #menu { display: none; } }
+  @media (scripting: none) { #menu { display: none; } header:has(details[open]) {position:relative} }
   @container (min-width: 45rem) {
     nav, .preview { display: flex; }
     #menu, details { display: none; }
@@ -81,6 +82,9 @@ import { profile } from '../../data/profile';
     .mark { font-size: 3rem; min-width: 3.5rem; }
     .mark span { transform: none; }
     nav { gap: 2.5rem; }
+  }
+  @container (min-width:45rem) and (max-width:55rem) {
+    .tools {gap:.65rem}
   }
   @container (max-width: 18rem) {
     .bar { flex-wrap: wrap; }

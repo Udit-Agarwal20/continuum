@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/BaseLayout.astro';
+import Intro from '../../components/Intro.astro';
+import Next from '../../components/Next.astro';
+import Row from '../../components/Row.astro';
+import Controls from '../../components/Controls.astro';
+import StudyPlate from '../../components/StudyPlate.astro';
+import {studies} from '../../data/portfolio';
+export function getStaticPaths(){
+  return studies.map(({id},index)=>({params:{experiment:id},props:{index}}));
+}
+const {index}=Astro.props;
+const resonance=index===0;
+const study=studies[index]!,other=studies[1-index]!;
+---
+<Base title={study.title} dark>
+  <div class:list={['wrap',{gold:resonance}]} data-surface="dark">
+    <Intro label={'Lab / Experiment 00'+(index+1)} title={study.title} description={study.summary}/>
+    <div class="label status"><span>Preview / Static frame</span><span>{resonance?'Modes 02 / 03':'Step 05 / Established'}</span></div>
+    <div class="apparatus">
+      <div>
+        <StudyPlate index={index} large/>
+        <p class="legend caption">
+          {resonance ? <><span>━ Zero displacement</span><span>┄ Near zero</span></> :
+          <><span>V / Low</span><i></i><span>High</span></>}
+        </p>
+      </div>
+      <Controls resonance={resonance}/>
+    </div>
+    <Row label="01 / The model">
+      {resonance ? <>
+        <h2>What stays still?</h2>
+        <div class="formula"><span class="label">Square plate / Zero set</span>f(x, y) = cos(nπx) cos(mπy) − cos(mπx) cos(nπy)</div>
+        <p>The gold line traces the points where f(x, y) equals zero. The integers m and n count spatial modes. Exchanging them changes the sign of the field and leaves the zero set in place.</p>
+        <p>On a real plate, grains collect near regions of small motion. Material, supports and the way the plate is driven affect the pattern. This idealised expression does not predict a frequency in hertz.</p>
+      </> : <>
+        <h2>How patterns grow.</h2>
+        <div class="formula"><span class="label">Gray–Scott / Two fields</span>∂u/∂t = Dᵤ ∇²u − uv² + F(1 − u)<br/>∂v/∂t = Dᵥ ∇²v + uv² − (F + k)v</div>
+        <p>The fields u and v represent concentrations. Diffusion spreads each field. The reaction consumes u and produces v. Feed replenishes u while F and k remove v.</p>
+        <p>Jade and ivory show increasing amounts of v. The circular window crops a square grid with periodic edges. The model continues across the boundaries of that grid.</p>
+      </>}
+    </Row>
+    <Row label="02 / References">
+      {resonance ? <><p>Z. Zeleny · ChladniFigure</p><p>H. Georgi · Chladni Plates</p></> :
+      <><p>J. E. Pearson · Complex Patterns in a Simple System, 1993</p><p>MIT · The Gray–Scott Model of Reaction Diffusion</p><a class="inline-link" href="/notes/how-simple-equations-create-complex-patterns/">Read the experiment preview</a></>}
+    </Row>
+  </div>
+  <Next title={other.title} label="Related experiment" href={'/lab/'+other.id+'/'}/>
+</Base>
+<style>
+  .status,.legend {display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-block:1rem}
+  .status span+span {color:var(--text-secondary)}
+  .legend i {flex:1;height:.7rem;background:linear-gradient(to right,var(--jade-deep),var(--jade-radiant),var(--archival-ivory))}
+  .apparatus {display:grid;gap:var(--gap);margin-bottom:var(--section-space);grid-template-columns:minmax(0,1fr)}
+  .apparatus>div {min-width:0}
+  @container (min-width:64rem) {.apparatus {grid-template-columns:minmax(0,2.05fr) minmax(22rem,1fr)}}
+</style>

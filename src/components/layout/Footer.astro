@@ -1,0 +1,15 @@
+---
+import {profile} from '../../data/profile';
+import ArrowUp from '@lucide/astro/icons/arrow-up';
+---
+<footer data-surface="dark" class="band">
+  <div class="wrap">
+    <span>© {profile.name} · CONTINUUM</span>
+    <nav aria-label="Footer">
+      <a href="/now/">Now</a>
+      <a href="/colophon/">Colophon</a>
+      <a href="/#contact">Contact</a>
+      <a href="#main">Back to top <ArrowUp size={16} aria-hidden="true"/></a>
+    </nav>
+  </div>
+</footer>

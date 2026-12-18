@@ -2,17 +2,19 @@
 
 ## Current request path
 
-Astro renders `src/pages/index.astro` into `dist/index.html`. `BaseLayout.astro` owns document metadata, two font preloads, the skip link, sticky header and focusable main landmark. `Origin.astro` renders the chapter, one real heading, description, ordinary links and a figure. The browser chooses a lossless poster using `picture` before any JavaScript runs.
+Astro renders `src/pages/index.astro` into `dist/index.html`. `BaseLayout.astro` owns document metadata, two font preloads, the skip link, sticky header, chapter navigation on the homepage, focusable main landmark and footer. `Origin.astro` renders the chapter, one real heading, description, ordinary links and a figure. The browser chooses a lossless poster using `picture` before any JavaScript runs.
 
 | Location | Responsibility |
 | --- | --- |
-| `src/components/layout` | Header, shared mobile links, native modal and a no-script disclosure |
+| `src/pages` | Eight homepage sections, work and individual case studies, About, résumé summary, lab, notes, Now, colophon and 404 |
+| `src/components` | Reusable headings, editorial rows, artwork, diagrams, study plates, navigation actions and filters |
+| `src/components/layout` | Header, shared mobile links, native modal, no-script disclosure, desktop chapter rail and footer |
 | `src/components/interactive` | System motion preference, user override and synchronized controls |
-| `src/components/sections` | Chapter content and composition, starting with Origin |
-| `src/data` | Approved introduction and working fragment destinations |
+| `src/components/sections` | Original Origin section |
+| `src/data` | Profile, navigation, projects, notes, experiment metadata, topic descriptions and December 2026 snapshot |
 | `src/styles` | Global reset, semantic role tokens, fluid type and motion rules |
 | `src/engine` | DOM-free stream-function math and a typed interface for a future renderer |
-| `public` | Three figures, licensed fonts and license notices copied unchanged at build time |
+| `public` | Responsive Origin posters, twelve other illustrations, licensed fonts and license notices copied unchanged at build time |
 | `tests` | Vitest unit cases, Playwright journeys and axe scans |
 | `Continuum` and `docs` | Read-only reference library and implementation records, both outside the static site |
 
@@ -22,7 +24,7 @@ Astro 7.5.2 generates static HTML and bundles small component scripts. @lucide/a
 
 ## Extension points
 
-1. After review, append chapters 02–08 in order. Use the same shell, scoped surfaces, scroll padding and real `#contact` target. Replace preview URLs with local links as destinations become available. Consult the local route map in the private handoff.
+1. Native links and document scrolling own chapter navigation. A passive listener updates only the rail indicator. Keep deep links, focus and ordinary scrolling independent of the renderer.
 2. Share project, article and experiment layouts as their content appears. Use typed records and Astro collections for project and note metadata. Load MDX, KaTeX and Shiki only when publishing article layouts.
 3. Add the graphics host around the existing figure. Defer scientific islands and backend imports to their routes. Keep a readable HTML explanation and a poster through context loss or initialization failure.
 4. Before release, verify content, external actions, actual HTTP errors and performance against the target host. Static output can be deployed independently of the source and handoff.

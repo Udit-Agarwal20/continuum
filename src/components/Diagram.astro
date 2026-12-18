@@ -1,0 +1,58 @@
+---
+import Files from '@lucide/astro/icons/files';
+import Rows from '@lucide/astro/icons/rows-3';
+import Grid from '@lucide/astro/icons/grid-3x3';
+import Layers from '@lucide/astro/icons/layers';
+import Search from '@lucide/astro/icons/search';
+import Message from '@lucide/astro/icons/message-square-text';
+import {topics} from '../data/topics';
+const {network=false}=Astro.props;
+const stations=['Document ingestion','Chunking','Embeddings','Vector storage','Retrieval','Answer generation'];
+const icons=[Files,Rows,Grid,Layers,Search,Message];
+const pipeline=[[17,28],[50,28],[83,28],[83,68],[50,68],[17,68]] as const;
+const nodes=[[49,47],[22,20],[64,13],[79,65],[41,82],[14,60],[83,34]] as const;
+const edges=[[5,1],[1,2],[2,0],[0,3],[4,0],[0,5],[3,4],[3,6],[6,4],[1,0]] as const;
+---
+<figure data-surface="dark" class:list={['diagram',{network}]} aria-label={network?'Knowledge network':'Retrieval pipeline'}>
+  <svg viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden="true">
+    {network?edges.map(([a,b])=><line x1={nodes[a][0]} y1={nodes[a][1]} x2={nodes[b][0]} y2={nodes[b][1]}/>) :
+      Array.from({length:19},(_,i)=>i-9).map(i=>
+        <path d={'M17 28 Q33'+' '+(28+i*.75)+' 50 28 T83 28 C'+(99+i*.3)+' 28 '+(99+i*.3)+' 68 83 68 Q66 '+(68+i*.75)+' 50 68 T17 68'}/>)}
+  </svg>
+  {network ? <div>
+    {topics.map(([title,status],i)=><button type="button" disabled aria-pressed={i===0?'true':'false'} aria-controls="topic-description" aria-label={title+', '+status} style={'left:'+nodes[i]![0]+'%;top:'+nodes[i]![1]+'%'}><i></i><span>{title}</span></button>)}
+  </div>:<ol>
+    {stations.map((name,i)=>{const Icon=icons[i]!;return <li style={'left:'+pipeline[i]![0]+'%;top:'+pipeline[i]![1]+'%'}><i><Icon stroke-width={1.4}/></i><span>{name}</span></li>})}
+  </ol>}
+</figure>
+<style>
+  .diagram {position:relative;color:var(--gold-radiant);width:100%;aspect-ratio:1.18;min-height:22rem;background:radial-gradient(ellipse,#d9ad7512,transparent 70%),var(--obsidian-forest);border-radius:.5rem}
+  .network {color:var(--violet-radiant);background:radial-gradient(ellipse,#c1bceb12,transparent 70%);min-height:25rem}
+  .diagram>svg {position:absolute;inset:0;width:100%;height:100%;stroke-width:.12;opacity:.42}
+  .network>svg {opacity:.75;stroke-width:.19}
+  ol {list-style:none;padding:0}
+  li,button {position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:44px;height:44px;text-align:center}
+  li i,button i {display:grid;place-items:center;position:absolute;width:clamp(2.5rem,5vw,4.5rem);aspect-ratio:1;border-radius:50%;border:1px solid currentColor;background:var(--obsidian-forest);box-shadow:0 0 30px #d9ad7512}
+  button {border-radius:50%;color:inherit}
+  button i {width:1.55rem;box-shadow:0 0 18px #c1bceb42;outline:1px solid #c1bceb66;outline-offset:4px}
+  button i::after {content:'';width:.55rem;height:.55rem;border:1px solid;border-radius:50%}
+  button:is(:nth-child(-n+3),:nth-child(6)) i::after {background:currentColor}
+  button:last-child i::after {border-radius:0;transform:rotate(45deg)}
+  button[aria-pressed=true] i {width:2.6rem;outline-color:currentColor}
+  span {position:absolute;top:calc(100% + .45rem);font:500 clamp(.77rem,1.1vw,1rem)/1.3 var(--ui);color:var(--archival-ivory);width:max-content;max-width:24vw}
+  li span {top:calc(50% + clamp(1.25rem,2.5vw,2.25rem) + .6rem)}
+  button[aria-pressed=true] span {color:var(--violet-radiant);text-decoration:underline;text-underline-offset:.25em}
+  @container (max-width:44.99rem) {
+    .diagram {aspect-ratio:1.07}
+    li span,button span {max-width:27vw}
+    button:nth-child(2) span,li:nth-child(3) span {max-width:none}
+  }
+  @container (max-width:21rem) {
+    .diagram,.network {aspect-ratio:auto;min-height:0;padding:.75rem}
+    .diagram>svg {display:none}
+    li,button {position:relative;left:auto!important;top:auto!important;transform:none;display:flex;gap:.8rem;min-height:3.5rem;height:auto;width:100%;text-align:left;border-radius:0}
+    li i,button i,button[aria-pressed=true] i {position:static;width:2rem;flex:none}
+    li span,button span {position:static;max-width:100%;width:auto}
+  }
+  @media(scripting:none){button {pointer-events:none}}
+</style>

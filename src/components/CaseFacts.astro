@@ -1,0 +1,10 @@
+---
+interface Props {facts:[string,string][]}
+const {facts}=Astro.props;
+---
+<dl>{facts.map(([term,value])=><div><dt class="label">{term}</dt><dd>{value}</dd></div>)}</dl>
+<style>
+  dl {display:grid;gap:1.25rem;padding-block:2.5rem var(--section-space)}
+  dd {font-weight:600;color:var(--text-primary);margin-top:.5rem}
+  @container (min-width:45rem) {dl {grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>

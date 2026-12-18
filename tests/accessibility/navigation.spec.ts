@@ -31,8 +31,8 @@ test('keyboard skip and modal focus return', async ({page}) => {
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
   await expect(dialog.getByRole('button',{name:'Close'})).toBeFocused();
-  await expect(dialog.getByRole('link')).toHaveCount(4);
-  await expect(dialog.getByRole('link',{name:'Preview status'})).toHaveAttribute('href','#preview');
+  await expect(dialog.getByRole('link')).toHaveCount(7);
+  await expect(dialog.getByRole('link',{name:'Résumé'})).toHaveAttribute('href','/resume/');
   await page.screenshot({path:'test-results/review/menu-390.png', animations:'disabled'});
   await page.keyboard.press('Escape');
   await expect(menu).toBeFocused();
@@ -57,15 +57,15 @@ test('reduced motion before interaction and explicit preference after reload', a
   await expect(page.locator('html')).toHaveAttribute('data-motion','still');
 });
 
-test('no JavaScript retains the artwork, menu and public preview links', async ({browser}) => {
+test('no JavaScript retains the artwork, menu and page links', async ({browser}) => {
   const page = await browser.newPage({javaScriptEnabled:false,viewport:{width:360,height:800}});
   await page.goto('/');
-  await page.locator('summary').click();
-  await expect(page.getByRole('link',{name:/Preview status/}).first()).toBeVisible();
-  await expect(page.locator('img')).toBeVisible();
-  await page.locator('.fallback a[href="#preview"]').click();
-  await expect(page).toHaveURL(/#preview$/);
-  await expect(page.locator('#preview')).toBeInViewport();
+  await page.locator('header > .bar summary').first().click();
+  await expect(page.getByRole('link',{name:/Résumé/}).first()).toBeVisible();
+  await expect(page.locator('#field img')).toBeVisible();
+  await page.locator('.fallback a[href="/work/"]').click();
+  await expect(page).toHaveURL(/work\/$/);
+  await expect(page.locator('h1')).toBeInViewport();
   await expect(page.locator('a[href$=".pdf"],a[href^="mailto:"]')).toHaveCount(0);
   await page.close();
 });
@@ -80,6 +80,10 @@ test('header hit areas and contrast on the rendered dark surface', async ({ page
     expect(box?.width).toBeGreaterThanOrEqual(44);
     expect(box?.height).toBeGreaterThanOrEqual(44);
   }
+
+  const boxes=await page.locator('header .nav-link').evaluateAll(links =>
+    links.map(a=>a.getBoundingClientRect().toJSON()));
+  for (let i=1;i<boxes.length;i++) expect(boxes[i].left).toBeGreaterThanOrEqual(boxes[i-1].right);
 
   const check = async (selector: string, property = 'color', minimum = 4.5) => {
     const ratio = await page.locator(selector).evaluate((element, prop) => {
@@ -102,7 +106,7 @@ test('header hit areas and contrast on the rendered dark surface', async ({ page
     }, property);
     expect(ratio, selector + ' ' + property).toBeGreaterThanOrEqual(minimum);
   };
-  for (const selector of ['h1', '.description', '.statement', 'figcaption', '.primary', '.preview']) {
+  for (const selector of ['h1', '.description', '.statement', '#origin figcaption', '.primary', '.preview']) {
     await check(selector);
   }
   await check('.preview', 'border-top-color', 3);

@@ -1,0 +1,54 @@
+---
+import {chapters} from '../../data/navigation';
+---
+<nav class="rail" aria-label="Chapters">
+  <div class="wrap">
+    {chapters.map(([id,title],i)=><a href={'#'+id}><span>0{i+1}</span>{title}</a>)}
+    <span class="figure label" hidden></span>
+  </div>
+</nav>
+<script>
+  const rail=document.querySelector<HTMLElement>('.rail')!;
+  const links=Array.from(rail.querySelectorAll('a'));
+  const stops=links.map(link=>document.getElementById(link.hash.slice(1))!);
+  const figure=rail.querySelector<HTMLElement>('.figure')!;
+  const titles=['Field of Inquiry','Selected work','Knowledge map','Ordered paths','Two studies','Branching','Field notes','Harmonic loop'];
+  let current=-1, queued=false;
+  function update(){
+    queued=false;
+    const y=window.innerHeight*.42;
+    const bottom=window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-2;
+    const index=bottom?stops.length-1:Math.max(0,stops.findLastIndex(el=>el.getBoundingClientRect().top<=y));
+    if(index===current)return;
+    current=index;
+    figure.hidden=false;
+    figure.textContent='Fig. 00'+(index+1)+' / '+titles[index];
+    links.forEach((a,i)=>i===index?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
+    rail.style.setProperty('--ink',getComputedStyle(stops[index]!).getPropertyValue('--signal'));
+    rail.style.setProperty('--progress',(index+1)/stops.length*100+'%');
+  }
+  function schedule(){if(!queued){queued=true;requestAnimationFrame(update)}}
+  window.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('resize',schedule);
+  new ResizeObserver(schedule).observe(document.body);
+  update();
+</script>
+<style>
+  .rail,.figure {display:none}
+  @container (min-width:88rem) {
+    .figure {display:block;color:var(--ink);font-size:.72rem;letter-spacing:.04em}
+  }
+  @media (min-height:42rem) {
+    @container (min-width:74rem) {
+      .rail {position:fixed;display:block;bottom:0;left:0;right:0;z-index:4;color:var(--text-secondary);background:var(--obsidian-forest)}
+      .rail div {display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border-decorative);height:4.75rem;position:relative}
+      .rail div::before {content:'';position:absolute;top:-1px;height:1px;width:var(--progress);background:var(--ink)}
+      a {display:flex;align-items:center;gap:.5rem;font:500 var(--nav-size) var(--ui)}
+      span {font:var(--label-size) var(--mono)}
+      a::before {content:'';border:1px solid var(--border-functional);border-radius:50%;width:7px;height:7px}
+      a[aria-current] {color:var(--ink);font-weight:700}
+      a[aria-current]::before {background:currentColor;border-color:currentColor;outline:1px solid;outline-offset:3px}
+      a:hover {text-decoration:underline;text-underline-offset:.35em}
+    }
+  }
+</style>

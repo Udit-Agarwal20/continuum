@@ -1,0 +1,59 @@
+---
+import Search from '@lucide/astro/icons/search';
+interface Props {names:readonly string[]; garden?:boolean}
+const {names,garden}=Astro.props;
+---
+<div data-filters hidden>
+  {garden && <label class="search"><Search aria-hidden="true" size={21}/><input type="search" placeholder="Search notes or tags" aria-label="Search notes or tags" /></label>}
+  <div class="filters" role="group" aria-label={garden?'Note type':'Project category'}>
+    {names.map((name,i)=><button type="button" aria-pressed={i===0?'true':'false'}>{name}</button>)}
+  </div>
+  <div class="empty" hidden>
+    <h2>{garden?'No notes found.':'No projects found.'}</h2>
+    <button class="inline-link" type="button">Clear filters</button>
+  </div>
+  <p class="sr-only" role="status"></p>
+</div>
+<script>
+  const controls=document.querySelector<HTMLElement>('[data-filters]')!;
+  const input=controls.querySelector('input');
+  const tabs=Array.from(controls.querySelectorAll<HTMLButtonElement>('.filters button'));
+  const empty=controls.querySelector<HTMLElement>('.empty')!;
+  const entries=Array.from(document.querySelectorAll<HTMLElement>('[data-category]'));
+  let active=0;
+  function filter(){
+    const query=input?.value.trim().toLowerCase() || '';
+    const category=tabs[active]!.textContent!.trim();
+    let total=0;
+    entries.forEach(el=>{
+      const matches=!active || el.dataset.category!.split('|').includes(category);
+      el.hidden=!matches || !el.textContent!.toLowerCase().includes(query);
+      if(!el.hidden)total++;
+    });
+    document.querySelectorAll<HTMLElement>('[data-group]').forEach(el=>{
+      el.hidden=!el.querySelector('[data-category]:not([hidden])');
+    });
+    empty.hidden=total>0;
+    tabs.forEach((tab,i)=>tab.setAttribute('aria-pressed',String(active===i)));
+    controls.querySelector('[role=status]')!.textContent=total+' results';
+  }
+  tabs.forEach((tab,i)=>tab.addEventListener('click',()=>{active=i;filter()}));
+  input?.addEventListener('input',filter);
+  empty.querySelector('button')!.addEventListener('click',()=>{
+    active=0;
+    if(input)input.value='';
+    filter();(input??tabs[0]!).focus();
+  });
+  controls.hidden=false;
+  filter();
+</script>
+<style>
+  .filters {display:flex;align-items:center;gap:.25rem clamp(.75rem,3vw,3rem);flex-wrap:wrap;padding-bottom:.65rem;border-bottom:1px solid var(--border-decorative)}
+  .filters button {font:500 var(--button-size) var(--ui);color:var(--text-secondary);min-width:44px;text-align:left}
+  .filters button:is([aria-pressed=true],:hover) {color:var(--accent-primary);text-decoration:underline;text-underline-offset:.7em;text-decoration-thickness:2px;font-weight:700}
+  .empty {padding-block:var(--section-space)}
+  .search {display:flex;align-items:center;gap:.75rem;padding:.2rem .8rem;border:1px solid var(--border-functional);border-radius:var(--radius-action);margin-bottom:1rem;width:min(100%,24rem)}
+  input {min-height:44px;width:100%;min-width:0;background:none;color:var(--text-primary);font:var(--button-size) var(--ui);border:none}
+  input::placeholder {color:var(--text-secondary)}
+  @container (min-width:68rem) { .search {position:absolute;right:0;top:calc(var(--section-space)*1.32)} }
+</style>

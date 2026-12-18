@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/BaseLayout.astro';
+import Intro from '../../components/Intro.astro';
+import Next from '../../components/Next.astro';
+import Row from '../../components/Row.astro';
+import Pipeline from '../../components/Pipeline.astro';
+import CaseFacts from '../../components/CaseFacts.astro';
+---
+<Base title="NovaPay">
+  <div class="wrap">
+    <Intro label="Work / Applied AI" title="NovaPay." description="An HR assistant that searches a 50-page handbook and shows the exact passage behind each answer."/>
+    <Pipeline/>
+    <CaseFacts facts={[['Project','HR handbook assistant'],['Build','Python 3.11 · Streamlit'],['Storage','Persistent ChromaDB']]}/>
+    <Row label="01 / Problem"><h2>Which page says so?</h2><p>An employee asking about leave needs a policy they can check. A plausible answer without a source gives them another reason to search the handbook.</p><p>I set three requirements. Preserve the page number, show a supporting quote and say when the handbook has no matching evidence.</p></Row>
+    <Row label="02 / Architecture"><h2>Two paths through the handbook.</h2><p>Indexing runs when the source or its configuration changes. A question takes a shorter path through the saved index, so the app can reuse work across sessions.</p></Row>
+  </div>
+  <div class="stats band" data-surface="dark"><dl class="wrap">
+    {['PDF pages','Text chunks','Vector dimensions'].map((label,i)=><div><dt class="label">{label}</dt><dd>{[50,100,384][i]}</dd></div>)}
+  </dl></div>
+  <div class="wrap bottom">
+    <Row label="03 / Extraction"><h2>Keep the page intact.</h2><p>PyPDF extracts text page by page. Each passage keeps its heading and page number. Splitting at the page boundary makes the citation unambiguous.</p></Row>
+    <Row label="04 / Chunking"><h2>Where to split a rule.</h2><p>A condition can sit just beyond the end of a passage. Each chunk is roughly 950 characters long and overlaps the next by 150 characters.</p></Row>
+    <figure class="formula"><figcaption class="label">Fig 02 / Shared context</figcaption><div class="overlap"><span>Chunk A</span><span>Chunk B</span></div><p class="label">Overlap / up to 150 characters</p></figure>
+    <Row label="05 / Embeddings"><h2>Store meaning and source.</h2><p>The all-MiniLM-L6-v2 model maps each chunk to 384 numbers. ChromaDB stores the vector with its text and page.</p></Row>
+    <Row label="06 / Retrieval"><h2>Find ten. Keep five.</h2><p>Semantic search retrieves ten candidates. Reranking gives extra weight to words shared with the question, which helps distinguish similar policy names. The top five passages go to the model by default.</p></Row>
+    <div class="formula"><span class="label">Reranking score</span>0.75 × similarity + 0.25 × word overlap<p class="caption">Similarity = max(0, 1 − distance)</p></div>
+    <Row label="07 / Generation"><h2>Check the quote.</h2><p>The model returns an answer with quoted evidence. The app matches quotes against retrieved text and takes page numbers from stored metadata. If no quote matches, it returns an explicit fallback.</p></Row>
+    <pre class="code"><span class="label">Response / No match</span>{'{\n  "answer": "[not found]",\n  "sources": []\n}'}</pre>
+    <Row label="08 / Evaluation"><h2>Five saved questions.</h2><p>I checked the recorded responses for page references and for cases where the assistant declined to answer. These examples do not establish accuracy or latency.</p></Row>
+    <table><thead><tr><th>Question topic</th><th>Output</th></tr></thead>
+      <tbody>{[['Vesting','Page 11'],['Lodging','Page 27'],['Paternity leave','Page 39'],['Cafeteria','[not found]'],['Credit card','[not found]']].map(([topic,value])=><tr><td>{topic}</td><td>{value}</td></tr>)}</tbody>
+    </table>
+    <Row label="09 / Limits"><h2>A quote can cover only part of a claim.</h2><p>One matching quote is enough for the current check. A response can still add a detail the quote does not support. I would check each claim separately and test questions that combine several policies.</p></Row>
+    <Row label="10 / Lessons"><h2>Design for inspection.</h2><p>Keeping the original page with each passage made the answer easier to audit. I learned to design the path back to the source at the same time as the search itself.</p></Row>
+    <a class="inline-link" href="/work/">Back to selected work</a>
+  </div>
+  <Next label="Next project" title="Chanchal Mehndi Studio" href="/work/chanchal-mehndi-studio/"/>
+</Base>
+<style>
+  .stats {background:var(--neutral-900);padding-block:clamp(3rem,6vw,6rem);margin-block:2rem 5rem}
+  dl {display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(min(11rem,100%),1fr))}
+  dl div {display:flex;flex-direction:column-reverse;gap:1rem}
+  dd {font:450 var(--title-size) var(--reader);color:var(--jade-radiant)}
+  dt {color:var(--text-secondary)}
+  .formula {font-size:var(--project-size)}
+  .caption {margin-top:1.5rem}
+  .overlap {display:flex;flex-direction:column;margin-block:2rem;position:relative}
+  .overlap::after {content:'';position:absolute;top:0;bottom:0;left:42%;width:16%;background:#d9ad7566;border:1px solid var(--antique-gold)}
+  .overlap span {width:58%;background:var(--jade-ink);color:white;padding:.25rem .5rem;font:var(--label-size) var(--mono)}
+  .overlap span+span {align-self:end}
+  .overlap span+span {padding-left:calc(16% + .5rem)}
+  table {width:100%;text-align:left;border-collapse:collapse;margin-bottom:4rem}
+  th,td {padding-block:1.25rem;border-bottom:1px solid var(--border-decorative)}
+  th,td+td {font:var(--label-size) var(--mono);color:var(--accent-primary)}
+</style>

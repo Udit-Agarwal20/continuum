@@ -1,0 +1,6 @@
+---
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+interface Props {href:string; solid?:boolean}
+const {href,solid} = Astro.props;
+---
+<a class:list={['action',{solid}]} href={href}><slot /><ArrowUpRight class="arrow" aria-hidden="true"/></a>

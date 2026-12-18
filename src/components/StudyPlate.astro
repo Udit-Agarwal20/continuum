@@ -1,0 +1,23 @@
+---
+import Art from './Art.astro';
+import {studies} from '../data/portfolio';
+interface Props {index:number; large?:boolean}
+const {index,large}=Astro.props;
+const study=studies[index]!;
+---
+<figure class:list={['study-plate',{large,amber:index===0}]}>
+  <figcaption class="label">00{index+1} / {index===0?'Chladni':'Gray–Scott'}</figcaption>
+  <Art name={large?(index===0?'modes':'labyrinth'):study.art} />
+  <span class="label">{large&&index===0?'Zero set / m 2 n 3':study.stamp}</span>
+</figure>
+<style>
+  .study-plate {display:grid;align-content:space-between;gap:.5rem;aspect-ratio:1.32;background-color:#14201e;background-image:linear-gradient(#8edcc50d 1px,transparent 1px),linear-gradient(90deg,#8edcc50d 1px,transparent 1px);background-size:32px 32px;border:1px solid var(--border-decorative);border-radius:var(--radius-diagram);padding:clamp(.65rem,1.15vw,1.25rem);color:var(--jade-radiant)}
+  .study-plate.amber {color:var(--gold-radiant)}
+  .study-plate.large {aspect-ratio:1}
+  .label {display:flex;gap:.7rem;color:inherit;font-size:clamp(.68rem,1vw,.78rem)}
+  .label::before,.label::after {content:'+';font-size:1rem;line-height:1.1}
+  .label::after {margin-left:auto}
+  .study-plate :global(.art) {width:60%;justify-self:center;border-radius:0;align-self:center}
+  .large :global(.art) {width:78%}
+  span.label {color:var(--text-secondary)}
+</style>

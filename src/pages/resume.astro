@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/BaseLayout.astro';
+import {profile} from '../data/profile';
+import {biography,contribution,projects} from '../data/portfolio';
+---
+<Base title="Résumé preview">
+  <div class="wrap resume">
+    <p class="label">Résumé / Early preview</p>
+    <h1>{profile.name}</h1>
+    <p>Computer science student · AI and software engineering</p>
+    <p class="caption">Selected experience only. Contact details and the downloadable PDF are private.</p>
+    <section><h2>Education</h2><div><h3>{biography.degree}</h3><p>{biography.education}</p><small>{biography.period}</small></div></section>
+    <section><h2>Technical skills</h2><div><h3>Languages and tools</h3><p>{biography.skills}</p><h3>Project experience</h3><p>{biography.experience}</p></div></section>
+    <section><h2>Client experience</h2><div><h3><a href={projects[1].href}>{projects[1].title}</a></h3><p>Gathered requirements, directed AI-assisted development and tested a responsive gallery and enquiry flow. Deployed on Vercel and Render.</p></div></section>
+    <section><h2>Selected projects</h2><div>
+      <h3><a href={projects[0].href}>NovaPay</a></h3><p>Built a handbook assistant that retrieves evidence from 100 passages across 50 pages. Checks quotes before displaying page citations.</p>
+      <h3>MistakeLoop</h3><p>Directed AI-assisted development of an offline study tool with local text recognition and spaced practice for missed questions.</p>
+      <h3>CrewGrid</h3><p>Built a hackathon team finder with AI assistance. Added checks for concurrent requests to join a team.</p>
+    </div></section>
+    <section><h2>Open source</h2><div><h3><a href={contribution.href}>{contribution.title}</a></h3><p>{contribution.summary}</p><small>{contribution.status}</small></div></section>
+  </div>
+</Base>
+<style>
+  .resume {max-width:66rem;padding-block:4rem}
+  h1 {font-size:var(--section-size);margin:1rem 0 .4rem}
+  .caption {margin:1rem 0 2.5rem}
+  section {border-top:1px solid var(--border-decorative);padding-block:2rem;display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
+  h2 {font:600 var(--subheading-size)/1.25 var(--ui);color:var(--accent-primary)}
+  h3 {font:600 var(--body-size)/1.5 var(--ui);letter-spacing:0}
+  p+h3 {margin-top:1.5rem}
+  a {color:var(--jade-ink);text-decoration:underline;text-underline-offset:.22em;display:inline-flex;align-items:center}
+  small {color:var(--text-secondary)}
+  @container (min-width:50rem){section {grid-template-columns:1fr 3fr}}
+</style>

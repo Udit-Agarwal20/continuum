@@ -1,0 +1,23 @@
+---
+const assets = {
+  vector:[636,390,'Jade vector curves cross a trail of gold points.'],
+  radial:[636,390,'Six nested petals repeat around a common centre.'],
+  harmonic:[598,460,'Jade and gold strands form a continuous harmonic loop.'],
+  branching:[504,445,'Coral branches divide recursively into a canopy.'],
+  modes:[632,632,'Gold nodal curves on a square plate for modes two and three.'],
+  resonance:[380,374,'Gold nodal curves for modes four and seven.'],
+  labyrinth:[634,634,'A maze of jade bands in a circular viewing window.'],
+  emergence:[378,374,'Jade bands wind across a reaction–diffusion field.'],
+  seeds:[315,315,'A spiral of coral seeds.'],
+  patterns:[640,321,'Two reaction–diffusion fields. Dots on the left, connected bands on the right.'],
+  trajectory:[650,654,'A jade trajectory spirals away from the origin.'],
+  frequency:[488,326,'A looping curve with a three to two frequency ratio.'],
+} as const;
+interface Props { name:keyof typeof assets; caption?:string; eager?:boolean }
+const {name,caption,eager}=Astro.props;
+const [width,height,alt]=assets[name];
+---
+<figure class:list={['art',name]}>
+  <img src={'/artwork/'+name+'.webp'} width={width} height={height} alt={alt} loading={eager?'eager':'lazy'}/>
+  {caption && <figcaption class="label">{caption}</figcaption>}
+</figure>

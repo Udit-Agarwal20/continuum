@@ -1,0 +1,44 @@
+---
+import StudyPlate from './StudyPlate.astro';
+import Action from './Action.astro';
+import {studies} from '../data/portfolio';
+const Heading=Astro.url.pathname==='/'?'h3':'h2';
+---
+<div class="studies">
+  {studies.map((item,index)=><article>
+    <StudyPlate index={index}/>
+    <p class="label">{item.label}</p>
+    <Heading>{item.title}</Heading>
+    <p>{item.summary}</p>
+    <Action solid href={'/lab/'+item.id+'/'}>Open experiment<span class="sr-only"> {item.title}</span></Action>
+  </article>)}
+</div>
+<style>
+  .studies {display:grid;grid-template-columns:minmax(0,1fr);gap:3.8rem var(--gap)}
+  article {display:flex;flex-direction:column;align-items:start}
+  article :global(.study-plate) {width:100%}
+  article:first-child {--accent-primary:var(--gold-radiant)}
+  .label {margin-top:2rem}
+  article :is(h2,h3) {font:450 clamp(2.15rem,4vw,3.25rem)/1.1 var(--reader);margin:.75rem 0}
+  article p:not(.label) {max-width:40ch;margin-bottom:1.5rem}
+  article :global(a) {margin-top:auto}
+  @container (min-width:45rem) { .studies {grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @container (min-width:68rem) {
+    :global(.home) .studies {grid-template-columns:1fr;gap:1.25rem}
+    :global(.home) article {
+      display:grid;grid-template-columns:42fr 56fr;column-gap:2%;align-content:center;
+      grid-template-rows:1fr auto auto 1fr;
+    }
+    :global(.home) article :global(.study-plate) {
+      grid-column:2;grid-row:1/5;align-self:center;aspect-ratio:auto;
+      grid-template-columns:1fr 11.5rem 1fr;align-items:start;
+    }
+     :global(.home) article :global(.art) {width:100%}
+    :global(.home) article :global(.study-plate span) {align-self:end}
+    :global(.home) article :global(.study-plate .label::after) {display:none}
+    :global(.home) article h3 {font-size:2.65rem;margin-block:.5rem}
+    :global(.home) article p:not(.label) {margin-bottom:1rem}
+    :global(.home) article .label {align-self:end;margin-top:0}
+    :global(.home) article :global(a) {justify-self:start;margin-top:0}
+  }
+</style>

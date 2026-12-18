@@ -1,0 +1,12 @@
+---
+interface Props {href:string;label:string;title:string}
+const {href,label,title}=Astro.props;
+import Arrow from '@lucide/astro/icons/arrow-up-right';
+---
+<aside data-surface="dark" class="next band">
+  <a class="wrap" href={href}>
+    <span class="label rule">{label}</span>
+    <span class="display">{title}</span>
+    <Arrow stroke-width={1} aria-hidden="true"/>
+  </a>
+</aside>

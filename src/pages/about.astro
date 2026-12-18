@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/BaseLayout.astro';
+import Intro from '../components/Intro.astro';
+import Row from '../components/Row.astro';
+import Art from '../components/Art.astro';
+import Action from '../components/Action.astro';
+import Next from '../components/Next.astro';
+import {biography,contribution} from '../data/portfolio';
+---
+<Base title="About">
+  <div class="wrap coral">
+    <div class="split">
+      <Intro label="About / Udit Agarwal" title="I’m Udit." description={biography.intro}>
+        <Action href="/resume/" solid>View résumé</Action>
+      </Intro>
+      <Art name="branching" caption="Study 06 / Recursive branching"/>
+    </div>
+    <Row label="01 / Philosophy"><h2>Show the reasoning.</h2><p>A question about leave should lead back to a line in a handbook. A question about a bridal design should travel with the image the client chose. In both cases the useful detail makes the next conversation easier.</p></Row>
+  </div>
+  <div class="timeline coral">
+    <section class="wrap block">
+      <p class="label rule">02 / Learning journey</p><h2>Along the way.</h2>
+      <ol>
+        <li><span class="label">2025</span><div><h3>Began engineering</h3><p>{biography.degree}. {biography.education}</p></div></li>
+        <li><span class="label">2026</span><div><h3>Studied machine learning</h3><p>I completed the AWS Fundamentals of Machine Learning and Artificial Intelligence course.</p></div></li>
+        <li><span class="label">29 Nov 2026</span><div><h3>Contributed to Node.js</h3><p>{contribution.summary}</p><Action href={contribution.href}>Read the merged change</Action></div></li>
+      </ol>
+    </section>
+  </div>
+  <div class="wrap coral">
+    <Row label="03 / Exploration"><h2>What I’m testing now.</h2><p>When an AI assistant cites a page, does that page support every part of the answer? I’m exploring retrieval, evaluation and the places where a system should admit uncertainty.</p><Action href="/now/">Read my Now page</Action></Row>
+    <Row label="04 / Practice"><h2>How I work.</h2><p>I start with the person using the product and the decision they need to make. Then I sketch the data flow, build a small version and ask someone to use it.</p><p>I use AI to help me build. I’m responsible for checking the result, explaining my choices and being clear about what I still need to test.</p></Row>
+  </div>
+  <Next label="Contact" title="Let’s talk." href="/#contact"/>
+</Base>
+<style>
+  .split {padding-block:calc(var(--section-space)*.72)}
+  .split :global(.art) {max-width:31.625rem;justify-self:end}
+  .timeline {background:var(--neutral-100)}
+  h2 {margin-top:1rem}
+  ol {list-style:none;padding-left:1.5rem;margin:4rem 0 0 .5rem;border-left:1px solid var(--coral-radiant)}
+  li {position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem;margin-top:3rem}
+  li::before {content:'';width:10px;height:10px;border:2px solid var(--coral-ink);background:var(--neutral-100);border-radius:50%;position:absolute;left:calc(-1.5rem - 7px);top:.2rem}
+  li p {max-width:65ch;margin-top:.7rem}
+  @container (min-width:45rem){li {grid-template-columns:1fr 2fr}}
+  @container (max-width:44.99rem){.split {padding-top:0;gap:0}}
+</style>

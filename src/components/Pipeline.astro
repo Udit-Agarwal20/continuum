@@ -1,0 +1,46 @@
+---
+const steps=[
+ ['Extract','Keep each page intact','Read the source with PyPDF and preserve the page number.'],
+ ['Embed','Represent meaning','Map each chunk to a vector of 384 numbers.'],
+ ['Search','Retrieve candidates','Find the ten passages closest to the question.'],
+ ['Rerank','Compare the words','Use lexical overlap to refine the order of the candidates.'],
+ ['Verify','Check the quote','Look for the quoted text in the retrieved passage and check its page number.'],
+];
+---
+<section class="pipeline band" data-surface="dark" aria-label="Retrieval pipeline">
+  <p class="label">Fig 01 / Retrieval pipeline</p>
+  <div class="steps" hidden>
+    {steps.map(([name],i)=><button type="button" aria-pressed={i===2?'true':'false'} aria-controls="step-detail"><span>0{i+1}</span>{name}</button>)}
+  </div>
+  <div id="step-detail" aria-live="polite">
+    {steps.map(([,title,copy])=><div><h2>{title}</h2><p>{copy}</p></div>)}
+  </div>
+</section>
+<script>
+  const buttons=document.querySelectorAll<HTMLButtonElement>('.steps button');
+  const details=document.querySelectorAll<HTMLElement>('#step-detail div');
+  function show(i:number){
+    buttons.forEach((button,j)=>button.setAttribute('aria-pressed',String(i===j)));
+    details.forEach((block,j)=>block.hidden=i!==j);
+  }
+  buttons.forEach((button,i)=>button.addEventListener('click',()=>show(i)));
+  show(2);
+  document.querySelector<HTMLElement>('.steps')!.hidden=false;
+</script>
+<style>
+  .pipeline {padding:clamp(1.25rem,4vw,3.5rem);border-radius:var(--radius-project)}
+  .steps {display:flex;flex-direction:column;gap:1rem;margin-block:2rem;position:relative}
+  .steps::before {content:'';position:absolute;top:1.5rem;bottom:1.5rem;left:1.5rem;width:1px;background:var(--border-functional)}
+  button {display:flex;gap:1rem;align-items:center;position:relative;font-weight:600}
+  button span {display:grid;place-items:center;border:1px solid var(--border-functional);border-radius:50%;width:3rem;height:3rem;background:var(--surface);font:var(--label-size) var(--mono)}
+  button[aria-pressed=true] {color:var(--jade-radiant)}
+  button[aria-pressed=true] span {color:var(--background);background:var(--jade-radiant);outline:1px solid var(--jade-radiant);outline-offset:5px}
+  #step-detail {border-top:1px solid var(--border-decorative);padding-top:2rem}
+  h2 {font-size:var(--project-size);margin-bottom:1rem}
+  @media (scripting:none) { .steps {display:none} #step-detail div {margin-top:2rem} }
+  @container (min-width:45rem) {
+    .steps {flex-direction:row;justify-content:space-between;margin-block:5rem 3rem}
+    .steps::before {height:1px;width:auto;left:2rem;right:2rem}
+    button {flex-direction:column}
+  }
+</style>

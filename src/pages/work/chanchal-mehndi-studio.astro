@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/BaseLayout.astro';
+import Intro from '../../components/Intro.astro';
+import Next from '../../components/Next.astro';
+import Row from '../../components/Row.astro';
+import CaseFacts from '../../components/CaseFacts.astro';
+import Art from '../../components/Art.astro';
+---
+<Base title="Chanchal Mehndi Studio">
+  <div class="wrap gold">
+    <Intro label="Work / Client project" title="Chanchal Mehndi Studio." description="A bridal portfolio for Chanchal Goyal in Agra. Visitors can take a design they love straight into a conversation with the artist."/>
+    <div class="ornament"><Art name="radial" caption="Study 02 / Radial symmetry"/></div>
+    <CaseFacts facts={[['Role','Client website development'],['Delivery','Two weeks · 2026'],['Stack','React · Vercel · Render']]}/>
+    <Row label="01 / The brief"><h2>Let the work speak first.</h2><p>A bride might know the patterns she wants before she knows what to call them. The studio needed a way to show designs, explain its services and collect enough detail to discuss an event.</p></Row>
+    <Row label="02 / Gallery"><h2>A choice worth keeping.</h2><p>Visitors can filter the gallery by style, open a design for a closer look and start a WhatsApp conversation with that design attached. The artist and the client can talk about the same image from the first message.</p></Row>
+  </div>
+  <section class="tint gold">
+    <div class="wrap">
+      <h2 class="label rule">From gallery to enquiry</h2>
+      <ol>{[['Browse','Choose a style, from bridal to floral.'],['Look closer','Zoom in to see the line work.'],['Ask the artist','Share the design with the artist.']].map(([title,copy],i)=><li><span class="label">0{i+1}</span><h3>{title}</h3><p>{copy}</p></li>)}</ol>
+    </div>
+  </section>
+  <div class="wrap gold">
+    <Row label="03 / Booking"><h2>What happens next?</h2><p>The booking form asks for the service, event date, location and number of people. Submitting it sends an enquiry. The studio confirms availability and pricing personally.</p></Row>
+    <Row label="04 / Build"><h2>Behind the gallery.</h2><p>I gathered the requirements and used AI assistance during development. The React site pairs the public gallery with a protected dashboard where the studio can manage designs, services, reviews and enquiries.</p></Row>
+    <Row label="05 / Responsive"><h2>Room for the details.</h2><p>The gallery moves from one column on small screens to three on wider displays. Images load as they approach the viewport. A separate detail view gives the intricate patterns more space.</p></Row>
+    <Row label="06 / Delivery"><h2>Two weeks to launch.</h2><p>I handled testing and deployment, with the front end on Vercel and the back end on Render. The custom domain now brings the studio’s services, gallery and contact options together.</p></Row>
+  </div>
+  <div class="tint"><section class="wrap split gold"><Art name="radial"/><div><p class="label rule">07 / Lessons</p><h2>Keep the context.</h2><p>The most useful detail was the one visitors could carry with them. Keeping the selected image in the enquiry saved them from having to describe a pattern in words.</p></div></section></div>
+  <Next label="Next project" title="NovaPay" href="/work/novapay/"/>
+</Base>
+<style>
+  .tint,.ornament {background:var(--neutral-100);padding-block:calc(var(--section-space)*.7)}
+  .ornament {border-radius:var(--radius-project)}
+  .ornament :global(figure) {max-width:38rem;margin:auto}
+  ol {list-style:none;padding:0;display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr));margin-top:3.5rem}
+  li {border-top:1px solid var(--gold-radiant);padding-top:1rem}
+  h3,.split h2 {margin-block:1rem}
+</style>

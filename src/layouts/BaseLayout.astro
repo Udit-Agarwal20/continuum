@@ -5,22 +5,30 @@ import '../styles/tokens.css';
 import '../styles/typography.css';
 import '../styles/global.css';
 import '../styles/motion.css';
+import Footer from '../components/layout/Footer.astro';
+import Chapters from '../components/layout/Chapters.astro';
+import '../styles/pages.css';
+interface Props { title?: string; dark?: boolean }
+const {title, dark=false}=Astro.props;
+const home=Astro.url.pathname==='/';
 ---
 <!doctype html>
 <html lang="en" data-surface="dark" data-motion="still">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{profile.name} · CONTINUUM · Early preview</title>
+    <title>{title ? title + ' · ' : ''}{profile.name} · CONTINUUM · Early preview</title>
     <meta name="robots" content="noindex, nofollow" />
     <link rel="icon" href="data:," />
     <meta name="description" content={profile.introduction} />
     <link rel="preload" href="/fonts/newsreader-standard-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
     <link rel="preload" href="/fonts/manrope-wght-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
   </head>
-  <body>
+  <body class:list={[{home}]}>
     <a class="skip" href="#main">Skip to content</a>
     <Header />
-    <main id="main" tabindex="-1"><slot /></main>
+    {home && <Chapters />}
+    <main id="main" class="band" data-surface={home || dark ? 'dark':'light'} tabindex="-1"><slot /></main>
+    <Footer />
   </body>
 </html>

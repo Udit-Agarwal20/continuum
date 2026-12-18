@@ -1,0 +1,50 @@
+---
+import Info from '@lucide/astro/icons/info';
+import Pause from '@lucide/astro/icons/pause';
+import Reset from '@lucide/astro/icons/rotate-ccw';
+import Download from '@lucide/astro/icons/download';
+import Share from '@lucide/astro/icons/share-2';
+interface Props { resonance:boolean }
+const {resonance}=Astro.props;
+const settings = resonance ?
+  [['Mode (m)','2',18],['Mode (n)','3',28],['Pattern intensity','80%',80],['Rendering density','72%',72]] as const :
+  [['Feed rate (F)','0.035',45],['Kill rate (k)','0.060',70],['Diffusion Du','0.16',80],['Diffusion Dv','0.08',40],['Simulation speed','1×',50],['Brush radius','10 px',28]] as const;
+---
+<aside class="controls" aria-label="Preview settings">
+  <h2>Controls <Info size={20} aria-hidden="true"/></h2>
+  <p class="caption">Read-only preview. Simulation, export and sharing are unavailable.</p>
+  {resonance ? <div>
+    <p class="label">Mode pair</p>
+    <ul>{['1, 2','2, 3','3, 5','4, 7'].map((pair,i)=><li class:list={{active:i===1}}>{pair}</li>)}</ul>
+  </div> : <p class="preset">Preset <strong>Labyrinth</strong></p>}
+  <dl>
+    {settings.map(([title,value,level])=><div>
+      <dt>{title}</dt><dd><i aria-hidden="true" style={'--level:'+level+'%'}></i><span>{value}</span></dd>
+    </div>)}
+  </dl>
+  {resonance && <div><p class="preset">Particle view <span>Off</span></p><p class="caption">A visual cue for the nodal lines. Mode indices do not indicate frequency.</p></div>}
+  <div class="tools">
+    <button disabled>Pause <Pause size={16}/></button>
+    <button disabled>Reset <Reset size={16}/></button>
+    <button disabled>Export PNG <Download size={16}/></button>
+    <button disabled>Share <Share size={16}/></button>
+  </div>
+</aside>
+<style>
+  .controls {display:flex;flex-direction:column;gap:1.2rem;background:var(--surface);border-radius:var(--radius-project);padding:clamp(1rem,2vw,2rem)}
+  h2,.preset {display:flex;align-items:center;justify-content:space-between;gap:.65rem;border-bottom:1px solid var(--border-decorative);padding-bottom:.7rem}
+  h2 {font:600 var(--subheading-size) var(--ui)}
+  ul,.tools {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(3.9rem,100%),1fr));list-style:none;padding:0;gap:.25rem;margin-top:.45rem}
+  li,button,dd span {border-radius:var(--radius-diagram);border:1px solid var(--border-functional);text-align:center;min-height:44px;font:var(--button-size) var(--ui);display:flex;align-items:center;justify-content:center;gap:.5rem}
+  li,.active,dd span {font:var(--label-size) var(--mono)}
+  .active {background:var(--accent-primary);color:var(--background)}
+  dl {display:grid;gap:.9rem;flex:1}
+  dt,.preset {font:500 var(--button-size) var(--ui)}
+  dd {display:grid;align-items:center;grid-template-columns:minmax(0,1fr) minmax(5rem,auto);gap:1rem}
+  i {height:2px;background:linear-gradient(to right,var(--accent-primary) var(--level),var(--border-functional) var(--level));position:relative}
+  i::after {content:'';position:absolute;width:.85rem;height:.85rem;border-radius:50%;left:var(--level);top:50%;transform:translate(-50%,-50%);background:var(--accent-primary)}
+  .tools {grid-template-columns:repeat(auto-fit,minmax(min(7rem,100%),1fr));gap:.75rem}
+  button {cursor:not-allowed;color:var(--text-secondary);font-weight:600;flex-wrap:wrap}
+  button:nth-child(3) {background:var(--jade-radiant);color:var(--neutral-950)}
+  @container (min-width:22rem) {.tools {grid-template-columns:1fr 1fr}}
+</style>

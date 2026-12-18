@@ -1,19 +1,160 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import Base from '../layouts/BaseLayout.astro';
 import Origin from '../components/sections/Origin.astro';
+import Art from '../components/Art.astro';
+import Diagram from '../components/Diagram.astro';
+import Action from '../components/Action.astro';
+import Contribution from '../components/Contribution.astro';
+import Studies from '../components/Studies.astro';
+import NoteRows from '../components/NoteRows.astro';
+import {topics} from '../data/topics';
+import {projects,biography} from '../data/portfolio';
+import {chapters} from '../data/navigation';
+import '../styles/home.css';
+const process=['Understand the problem.','Design the system.','Implement and test.','Ship, learn and improve.'];
+const stack=[['Language','Python 3.11'],['Documents','PyPDF'],['Embeddings','all-MiniLM-L6-v2'],['Vector store','ChromaDB']];
 ---
-<BaseLayout>
-  <Origin />
-  <section id="preview" class="wrap" aria-labelledby="preview-title" tabindex="-1">
-    <h2 id="preview-title" class="label">Early preview</h2>
-    <p>The Origin and its illustration, <em>The Field of Inquiry</em>, are available now. Work, Lab, Notes and About are still in development.</p>
-    <a href="#main">Back to the top ↑</a>
+<Base>
+  <Origin/>
+  <nav class="wrap compact-index" aria-label="Chapter index">
+    <details>
+      <summary class="label">Chapters / 01–08</summary>
+      {chapters.map(([id,label],i)=><a href={'#'+id}>0{i+1} / {label}</a>)}
+    </details>
+  </nav>
+  <section id="work" tabindex="-1" class="chapter-page adaptive" data-surface="light" aria-labelledby="work-title">
+    <div class="wrap scene">
+      <div>
+        <p class="label rule">02 / Selected work</p>
+        <h2 id="work-title">From ideas to systems.</h2>
+        <p class="lead work-lead">A selection of projects that explore intelligence, solve practical problems and turn ideas into working systems.</p>
+        {projects.map((project,i)=><article class="home-project">
+          <p class="label">0{i+1} / {i?'Client website development':'AI + document intelligence'}</p>
+          <h3>{i?project.title:'NovaPay HR Policy Assistant'}</h3>
+          <p>{project.summary}</p>
+          <div class="actions-row">
+            <button type="button" hidden aria-controls="work-figure" aria-pressed={i===0?'true':'false'}>{i?'Radial study':'Retrieval diagram'}</button>
+            <Action href={project.href}>View case study<span class="sr-only"> {project.title}</span></Action>
+          </div>
+        </article>)}
+        <Action href="/work/">Explore all work</Action>
+      </div>
+      <div id="work-figure" class="instrument">
+        <Diagram/>
+        <Art name="radial" caption="Study 02 / Radial symmetry"/>
+      </div>
+    </div>
   </section>
-</BaseLayout>
-
-<style>
-  #preview { border-top: 1px solid var(--border-decorative); padding-block: 2rem; }
-  h2, a { color: var(--accent-primary); }
-  p { max-width: var(--measure); color: var(--text-secondary); }
-  a { display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: .25em; }
-</style>
+  <section id="intelligence" tabindex="-1" class="chapter-page" aria-labelledby="ai-title">
+    <div class="wrap scene">
+      <div>
+        <p class="label rule">03 / Artificial intelligence</p>
+        <h2 id="ai-title">Understanding intelligent systems.</h2>
+        <p class="lead">Exploring how information is represented, retrieved and transformed into useful intelligence.</p>
+        <div id="topic-description" aria-live="polite">
+          {topics.map(([name,status,description],i)=><div>
+            <p class="label">0{i+1} / {status}</p><h3>{name}</h3><p>{description}</p>
+          </div>)}
+        </div>
+        <details class="topic-list"><summary>View as a list</summary>
+          <dl>{topics.map(([name,status,description])=><><dt>{name} · {status}</dt><dd>{description}</dd></>)}</dl>
+        </details>
+      </div>
+      <div class="instrument"><Diagram network/></div>
+    </div>
+  </section>
+  <section id="engineering" tabindex="-1" class="chapter-page adaptive" data-surface="light" aria-labelledby="eng-title">
+    <div class="wrap">
+      <p class="label rule">04 / Engineering</p>
+      <h2 id="eng-title">Built in the open.</h2>
+      <div class="engineering-grid">
+        <div>
+          <h3 class="label">01 / Principles</h3>
+          <ol>{process.map((step,i)=><li><span class="label">0{i+1}</span>{step}</li>)}</ol>
+        </div>
+        <div>
+          <h3 class="label">02 / Technology index</h3>
+          <dl>{stack.map(([label,value])=><div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+          <svg preserveAspectRatio="none" viewBox="0 0 560 86" fill="none" stroke="currentColor" aria-hidden="true">
+            {Array.from({length:13},(_,i)=><path d={'M0 '+(9+i*5.2)+'H120L'+(169+i*2)+' '+(14+i*1.85)+'H286L'+(355+i)+' '+(71-i*4.4)+'H560'}/>)}
+          </svg>
+          <p class="label">Fig 04 / Ordered paths</p>
+        </div>
+      </div>
+      <p class="label">03 / Open source</p><Contribution/>
+      <Action href="/work/">Explore engineering work</Action>
+    </div>
+  </section>
+  <section id="laboratory" tabindex="-1" class="chapter-page" aria-labelledby="lab-title">
+    <div class="wrap">
+      <p class="label rule">05 / The laboratory</p>
+      <h2 id="lab-title">Order within the chaos.</h2>
+      <p class="lead">A collection of experiments at the intersection of mathematics, physics and computation.</p>
+      <Studies/>
+      <div class="lab-foot"><Action href="/lab/">Enter the laboratory</Action><span class="label">Preview / Static frames</span></div>
+    </div>
+  </section>
+  <section id="journey" tabindex="-1" class="chapter-page adaptive" data-surface="light" aria-labelledby="journey-title">
+    <div class="wrap scene">
+      <div>
+        <p class="label rule">06 / Personal journey</p>
+        <h2 id="journey-title">Always a work in progress.</h2>
+        <p class="lead">I’m Udit, an engineering student interested in understanding technology, building useful systems and exploring what artificial intelligence can make possible.</p>
+        <dl>
+          <dt class="label">Main focus / Education</dt><dd>{biography.degree}<br/>Artificial Intelligence and Machine Learning</dd>
+          <dt class="label">Areas of curiosity</dt><dd>AI, software engineering and creative computation.</dd>
+        </dl>
+        <Action href="/about/">More about my journey</Action>
+      </div>
+      <Art name="branching" caption="Study 06 / Recursive branching"/>
+    </div>
+  </section>
+  <section id="garden" tabindex="-1" class="chapter-page adaptive" data-surface="light" aria-labelledby="garden-title">
+    <div class="wrap">
+      <p class="label rule">07 / The digital garden</p>
+      <h2 id="garden-title">Thinking in public.</h2>
+      <p class="lead">Notes, experiments and ideas from an ongoing process of learning and building.</p>
+      <NoteRows includeFeature/>
+      <Action href="/notes/">Explore the digital garden</Action>
+    </div>
+  </section>
+  <section id="contact" tabindex="-1" class="chapter-page" aria-labelledby="contact-title">
+    <div class="wrap split">
+      <div>
+        <p class="label rule">08 / Contact</p>
+        <h2 id="contact-title">Let’s create something.</h2>
+        <p class="invitation">The exploration continues.</p>
+        <p class="lead">Interested in engineering, research, collaboration or an idea worth building? I’d like to hear from you.</p>
+        <div class="actions-row"><Action href="https://github.com/Udit-Agarwal20" solid>Visit my GitHub</Action><Action href="/resume/">Résumé preview</Action></div>
+        <p class="caption">Early preview · Direct contact details are private.</p>
+      </div>
+      <Art name="harmonic"/>
+    </div>
+  </section>
+</Base>
+<script>
+  const studies=document.querySelectorAll<HTMLButtonElement>('.home-project button');
+  const figures=document.querySelectorAll<HTMLElement>('#work-figure > figure');
+  function selectStudy(i:number){
+    studies.forEach((button,j)=>button.setAttribute('aria-pressed',String(i===j)));
+    figures.forEach((figure,j)=>figure.hidden=i!==j);
+  }
+  studies.forEach((button,i)=>{
+    button.hidden=false;
+    button.addEventListener('click',()=>{
+      selectStudy(i);
+      if(document.getElementById('work-figure')!.getBoundingClientRect().top>innerHeight*.8){
+        document.getElementById('work-figure')!.scrollIntoView({block:'center'});
+      }
+    });
+  });
+  selectStudy(0);
+  const nodes=document.querySelectorAll<HTMLButtonElement>('.network button');
+  const descriptions=document.querySelectorAll<HTMLElement>('#topic-description > div');
+  function selectTopic(i:number){
+    nodes.forEach((button,j)=>button.setAttribute('aria-pressed',String(i===j)));
+    descriptions.forEach((desc,j)=>desc.hidden=i!==j);
+  }
+  nodes.forEach((button,i)=>{button.disabled=false;button.addEventListener('click',()=>selectTopic(i))});
+  selectTopic(0);
+</script>

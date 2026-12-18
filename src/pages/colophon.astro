@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/BaseLayout.astro';
+import Intro from '../components/Intro.astro';
+import Art from '../components/Art.astro';
+import Row from '../components/Row.astro';
+const palette=[
+ ['Obsidian Forest','#101817'],['Archival Ivory','#F4F0E6'],['Bioluminescent Jade','#8EDCC5'],
+ ['Antique Gold','#D9AD75'],['Quantum Violet','#C1BCEB'],['Glacier Blue','#96CAE4'],['Mineral Coral','#E2A28F']
+];
+---
+<Base title="Colophon">
+  <div class="wrap gold">
+    <div class="split">
+      <Intro label="Colophon / Field guide" title="Colophon." description="I built the idea for CONTINUUM around a question. Can a portfolio show how an idea works as clearly as it shows the finished project?"/>
+      <div><Art name="frequency"/><p class="label">Fig. 01 / Frequency ratio 3 : 2</p></div>
+    </div>
+    <Row label="01 / 06" title="Design philosophy.">
+      <blockquote>Science creates form.<br/>Purpose guides interaction.</blockquote>
+      <p>I want the work, the experiments and my interests to speak to each other. A visitor can skim a project, follow its reasoning or spend time with an experiment.</p>
+      <p>Each drawing starts with a rule. Each control names what it changes. A caption connects the form to the idea behind it.</p>
+    </Row>
+    <Row label="02 / 06" title="Typography.">
+      {['Newsreader','Manrope','IBM Plex Mono'].map((name,i)=>
+        <div class="specimen"><span class="label">0{i+1} / {['Editorial','Interface','Notation'][i]}</span><small>{name}</small>
+          <p style={'font-family:var(--'+['reader','ui','mono'][i]+')'}>{['Curiosity','Interface','f(t) = sin(t)'][i]}</p>
+        </div>)}
+      <p>Newsreader carries long passages. Manrope keeps labels legible at small sizes. IBM Plex Mono aligns numbers, code and parameters.</p>
+    </Row>
+    <Row label="03 / 06" title="Colour.">
+      <h3>Chromatic Continuum</h3>
+      <p>Archival Ivory holds the reading pages. Obsidian Forest gives the artwork room to show through. Each accent has a darker ink for text on ivory.</p>
+      <div class="swatches" aria-hidden="true">{palette.map(([,value])=><span style={'background:'+value}></span>)}</div>
+      <dl>{palette.map(([label,value])=><div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+    </Row>
+    <Row label="04 / 06" title="Mathematics.">
+      <h3>Rhythm and phase</h3><p>The drawing above traces a point moving three times across for every two cycles up and down. A small shift in phase separates one line from the next.</p>
+      <pre class="formula">x = sin(3t + α)<br/>y = sin(2t + β)</pre>
+      <h3>Fields and patterns</h3><p>A flow field gives each point a direction. Flow and a path appear together in the opening study. Resonance explores contours while Emergence looks at reaction and diffusion.</p>
+    </Row>
+    <Row label="05 / 06" title="Engineering.">
+      <p class="label">Early preview</p>
+      <h3>Pages and publishing</h3><p>Astro and TypeScript generate static pages. The content, navigation and figure descriptions are part of the HTML.</p>
+      <h3>Graphics and rendering</h3><p>SVG connects points and paths. Lossless WebP plates preserve the fine detail of the approved artwork. The scientific studies are still frames.</p>
+      <h3>Access and motion</h3><p>The motion switch follows the system setting until you choose a preference. The reading path works without scripts.</p>
+      <h3>Testing and delivery</h3><p>Vitest checks calculations. Playwright and axe help test responsive layouts and keyboard access. GitHub connects the project to Vercel.</p>
+    </Row>
+    <Row label="06 / 06" title="Sources & credits.">
+      <h3>Scientific references</h3>
+      <p>A. M. Turing (1952). The Chemical Basis of Morphogenesis.</p>
+      <p>J. E. Pearson (1993). Complex Patterns in a Simple System.</p>
+      <p>MIT. The Gray–Scott Model of Reaction Diffusion.</p>
+      <h3>Type and icon licences</h3>
+      <p>Newsreader, Manrope and IBM Plex Mono are self-hosted under the SIL Open Font License. Interface icons come from Lucide.</p>
+      <div class="credits">{[['Newsreader','fonts/newsreader'],['Manrope','fonts/manrope'],['IBM Plex Mono','fonts/ibm-plex-mono'],['Lucide','lucide']].map(([name,path])=><a class="inline-link" href={'/'+path+'-LICENSE.txt'}>{name}</a>)}</div>
+    </Row>
+  </div>
+</Base>
+<style>
+  .split {padding-block:clamp(1rem,5vw,5rem);margin-bottom:3rem}
+  .split>div {max-width:32rem;justify-self:end}
+  .split .label {margin-top:1rem}
+  blockquote {font:450 var(--project-size)/1.15 var(--reader);color:var(--jade-ink)}
+  .specimen {display:grid;grid-template-columns:1fr auto;border-bottom:1px solid var(--border-decorative);padding-block:1rem;align-items:center}
+  .specimen p {grid-column:1/-1;font-size:clamp(1.75rem,4.25vw,4rem);line-height:1.25;margin-top:1.25rem;color:var(--text-primary)}
+  .specimen:nth-child(2) p {color:var(--jade-ink)}
+  .specimen:nth-child(3) p {color:var(--gold-ink);font-size:clamp(1.3rem,3vw,3rem)}
+  .swatches,.credits {display:flex;flex-wrap:wrap;gap:.3rem 1rem}
+  .swatches {gap:0;border:1px solid var(--border-decorative)}
+  .swatches span {flex:1;height:5rem}
+  dl div {display:flex;flex-wrap:wrap;gap:.2rem 1rem;justify-content:space-between;margin-block:.6rem}
+  dd {font:var(--label-size)/1.75 var(--mono)}
+  pre {white-space:pre-wrap}
+</style>

@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/BaseLayout.astro';
+import Intro from '../../components/Intro.astro';
+import Action from '../../components/Action.astro';
+import Art from '../../components/Art.astro';
+import Filters from '../../components/Filters.astro';
+import NoteRows from '../../components/NoteRows.astro';
+import {notes} from '../../data/portfolio';
+const feature=notes[0];
+---
+<Base title="Digital garden">
+  <div class="wrap bottom">
+    <Intro label="Notes / The digital garden" title="Digital garden." description="Notes, experiments and ideas from an ongoing process of learning and building."/>
+    <Filters garden names={['All','Essay','Learning note','Research note','Experiment','Build log']}/>
+    <article class="split" data-category="Experiment">
+      <div class="plate"><Art name="emergence"/><p class="label">F = 0.035</p></div>
+      <div>
+        <p class="label">Featured / Experiment · Draft</p>
+        <h2>{feature.title}</h2>
+        <p>{feature.description}</p>
+        <span class="sr-only">{feature.tag}</span>
+        <Action solid href={feature.href}>Read preview</Action>
+      </div>
+    </article>
+    <section data-group>
+      <h2>More in the garden.</h2>
+      <NoteRows filters/>
+    </section>
+  </div>
+</Base>
+<style>
+  .wrap {position:relative}
+  article {margin-top:calc(var(--section-space)*.6)}
+  .plate {background:#14201e;color:var(--jade-radiant);padding:1.5rem;text-align:center;border-radius:var(--radius-project)}
+  .plate .label {color:inherit;margin-top:1rem}
+  .plate :global(figure) {max-width:22rem;margin:auto}
+  article h2 {font-size:clamp(2rem,3.5vw,3.25rem);margin-block:1rem}
+  article :global(.action) {margin-top:2rem}
+  section {padding-top:var(--section-space)}
+</style>

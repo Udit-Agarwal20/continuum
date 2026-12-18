@@ -1,0 +1,17 @@
+---
+import {contribution} from '../data/portfolio';
+import Arrow from '@lucide/astro/icons/arrow-up-right';
+---
+<a class="contribution" href={contribution.href}>
+  <strong>{contribution.title}</strong>
+  <span>{contribution.summary}</span>
+  <span class="label">{contribution.status} <Arrow size={21} aria-hidden="true"/></span>
+</a>
+<style>
+  .contribution {display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:1rem;border-block:1px solid var(--border-decorative);padding-block:2rem}
+  strong {font-size:var(--subheading-size)}
+  span {color:var(--text-secondary)}
+  .label {display:flex;align-items:center;gap:.7rem;color:var(--accent-primary)}
+  a:hover strong {text-decoration:underline;text-underline-offset:.24em}
+  @container (min-width:60rem) { .contribution {grid-template-columns:1fr 1.6fr auto;gap:3rem} }
+</style>

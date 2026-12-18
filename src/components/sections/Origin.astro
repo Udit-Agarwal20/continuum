@@ -4,18 +4,18 @@ import MoveDown from '@lucide/astro/icons/move-down';
 import { profile } from '../../data/profile';
 const [firstName, ...surname] = profile.name.split(' ');
 ---
-<section class="origin wrap" aria-labelledby="identity">
+<section id="origin" tabindex="-1" class="origin wrap" aria-labelledby="identity">
   <div class="intro">
-    <p class="label chapter">01 / The Origin<span class="notice">Early preview</span></p>
+    <p class="label chapter">01 / The Origin</p>
     <h1 id="identity">{firstName}<br />{surname.join(' ')}.</h1>
     <p class="statement">{profile.tagline}</p>
     <p class="description">{profile.introduction}</p>
     <div class="actions">
-      <a class="primary" href="#field">
-        View the field<ArrowUpRight class="arrow" aria-hidden="true" />
+      <a class="primary" href="#work">
+        Explore my work<ArrowUpRight class="arrow" aria-hidden="true" />
       </a>
-      <a href="#preview">
-        Preview status<ArrowUpRight class="arrow" aria-hidden="true" />
+      <a href="/lab/">
+        Enter the laboratory<ArrowUpRight class="arrow" aria-hidden="true" />
       </a>
     </div>
   </div>
@@ -27,14 +27,12 @@ const [firstName, ...surname] = profile.name.split(' ');
         alt="Fine jade and gold streamlines sweep into a U and rise into an A over a faint coordinate grid." />
     </picture>
     <figcaption class="label">
-      <span class="cue" aria-hidden="true"><MoveDown size={22} stroke-width={1.5} /><span>Scroll</span></span>
+      <a class="cue" href="#work" aria-label="Scroll to selected work"><MoveDown size={22} stroke-width={1.5} /><span>Scroll</span></a>
       <span>Fig. 001 — The Field of Inquiry</span>
     </figcaption>
   </figure>
 </section>
 <style>
-  @container (max-width:22rem) { .chapter.label { gap:.4rem;letter-spacing:.045em } .chapter.label::before {width:1rem} }
-  @container (min-width:45rem) { .notice {display:none} }
   .origin { display: grid; grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; padding-block: 2.75rem 1.5rem; row-gap: 1.625rem; }
   .chapter { display: flex; gap: .75rem; align-items: center; color: var(--accent-primary); }
   .chapter::before { content: ''; width: 2rem; height: 1px; background: currentColor; }
@@ -50,7 +48,7 @@ const [firstName, ...surname] = profile.name.split(' ');
   picture, img { display: block; width: 100%; height: auto; }
   picture { max-width: 37.875rem; justify-self: center; }
   figcaption { color: var(--text-muted); display: flex; justify-content: space-between; gap: .5rem; min-height: 2.75rem; align-items: center; }
-  .cue { display: flex; align-items: center; gap: .5rem; order: 1; }
+  .cue { min-width:44px;justify-content:flex-end;display: flex; align-items: center; gap: .5rem; order: 1; }
   .cue span { display: none; }
   .cue svg { color: var(--accent-primary); margin-inline: -.3125rem; }
   @container (min-width: 45rem) {
@@ -91,5 +89,21 @@ const [firstName, ...surname] = profile.name.split(' ');
   }
   @container (min-width: 68rem) and (max-width: 89.99rem) {
     .statement { font-size: min(var(--statement-size), 3.8cqw); }
+  }
+  @media (min-height:42rem) and (max-height: 54rem) {
+    @container (min-width: 68rem) {
+      .origin { padding-block: 1rem 5.75rem; row-gap: 0; }
+      .intro { padding: 0; align-self: center; }
+      .chapter { margin-bottom: 1.25rem; }
+      h1 { font-size: clamp(4.5rem, 12svh, var(--name-size)); }
+      .statement { font-size: clamp(2rem, 5.8svh, 3.8cqw); }
+      .description { font-size: 1.18rem; line-height: 1.55; }
+      .actions { margin-top: 1.35rem; }
+      picture { max-width: max(26rem, (100svh - var(--header) - 7rem) * 1.075); }
+      figcaption { margin-top: 1rem; }
+    }
+    @container (min-width:74rem) {
+      .origin figcaption {display:none}
+    }
   }
 </style>

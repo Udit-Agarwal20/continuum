@@ -1,0 +1,29 @@
+---
+import {notes} from '../data/portfolio';
+import Sprout from '@lucide/astro/icons/sprout';
+const {includeFeature=false,filters=false}=Astro.props;
+---
+<ul>
+  {(includeFeature?[notes[1],notes[0],notes[2]]:notes.slice(1)).map(note=>
+    <li data-category={filters?note.kind:undefined}>
+      <span class="label">{note.kind}</span>
+      <div>
+        {'href' in note?<a href={note.href}>{note.title}</a>:note.title}
+        {!includeFeature && <span class="label">{note.tag}</span>}
+      </div>
+      <span class="stage"><Sprout aria-hidden="true" size={19}/>{'href' in note?'Draft':'Planned'}</span>
+    </li>
+  )}
+</ul>
+<style>
+  ul {list-style:none;padding:0;margin-block:clamp(2rem,4vw,4rem) 1.25rem;border-top:1px solid var(--border-decorative)}
+  li {display:grid;gap:.85rem;grid-template-columns:1fr auto;align-items:center;border-bottom:1px solid var(--border-decorative);padding-block:2.15rem}
+  div {font:450 var(--project-size)/1.2 var(--reader);letter-spacing:-.02em;grid-column:1/-1;grid-row:2}
+  a {min-height:44px;display:inline-flex;align-items:center}
+  a {text-decoration:underline;text-decoration-color:var(--accent-primary);text-underline-offset:.2em;text-decoration-thickness:1px}
+  a:hover {text-decoration-thickness:2px}
+  div .label {display:block;margin-top:.8rem;color:var(--text-secondary)}
+  .stage {display:flex;align-items:center;gap:.45rem;color:var(--accent-primary);font-size:var(--caption-size)}
+  @container (min-width:45rem){li {grid-template-columns:minmax(9rem,2fr) minmax(0,7fr) auto}div{grid-column:2;grid-row:auto}}
+  @container (max-width:19rem){li {grid-template-columns:1fr}}
+</style>

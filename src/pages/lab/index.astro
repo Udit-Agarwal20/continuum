@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/BaseLayout.astro';
+import Intro from '../../components/Intro.astro';
+import Studies from '../../components/Studies.astro';
+---
+<Base title="The laboratory" dark>
+  <div class="wrap bottom">
+    <div class="gold" data-surface="dark">
+      <Intro label="The laboratory / Index" title="The laboratory." description="Experiments in mathematics, physics and creative computation."/>
+    </div>
+    <Studies/>
+    <div data-surface="dark" class="gold notice">
+      <p class="label">Preview / Static frames</p>
+      <p>These previews show fixed mathematical illustrations. The experiment pages explain each model and show its controls. Simulations are unavailable in this preview.</p>
+    </div>
+  </div>
+</Base>
+<style>
+  .notice {border-top:1px solid var(--border-decorative);padding-top:2rem;margin-top:5rem}
+  .notice p+p {max-width:60ch;margin-top:1rem}
+</style>

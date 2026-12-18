@@ -1,0 +1,86 @@
+---
+import Base from '../../layouts/BaseLayout.astro';
+import Action from '../../components/Action.astro';
+import Intro from '../../components/Intro.astro';
+import Art from '../../components/Art.astro';
+import NoteRows from '../../components/NoteRows.astro';
+import {notes} from '../../data/portfolio';
+import {profile} from '../../data/profile';
+const sections=['The seed','The reaction','One step','Two outcomes','References'];
+const title=notes[0].title;
+---
+<Base title={title}>
+  <div class="wrap reading">
+    <div class="opening">
+      <Intro label="Notes / Experiment" title={title} description="Fourteen seeds, two chemicals and one small change to the feed rate. Where does the maze come from?"/>
+      <div class="byline"><strong>{profile.name}</strong><span class="label">Unpublished preview</span></div>
+      <p class="label">Planned / Draft</p>
+    </div>
+    <nav aria-label="In this note">
+      <p class="label">On this page</p>
+      {sections.map((section,i)=><a href={'#part-'+i}><span>0{i+1}</span>{section}</a>)}
+    </nav>
+    <article class="article">
+      <h2 id="part-0">The seed.</h2>
+      <p>Imagine a square of graph paper. Each cell holds two numbers, u and v. Start with u everywhere, then add a little v in fourteen small discs. Join opposite edges so that material leaving one side enters on the other.</p>
+      <p>Now make a second copy of the grid. In both copies the same two rules act on every cell. Only the rate at which fresh u enters the system will differ.</p>
+      <figure>
+        <Art name="patterns"/>
+        <div class="pair label"><span>F = 0.024</span><span>F = 0.035</span></div>
+        <figcaption class="caption">Fig. 01 / Two static L14 studies after 5,000 steps. Both use the same starting pattern and a kill rate of 0.060.</figcaption>
+      </figure>
+      <h2 id="part-1">The reaction.</h2>
+      <p>In the Gray–Scott model, v reacts with u. The reaction consumes u and produces more v. Diffusion moves each substance between neighbouring cells. Think of the model as two layers of numbers, updated together.</p>
+      <div class="formula"><span class="label">02 / Reaction–diffusion</span>∂u/∂t = Dᵤ ∇²u − uv² + F(1 − u)<br/>∂v/∂t = Dᵥ ∇²v + uv² − (F + k)v</div>
+      <p>The terms with ∇² spread each chemical across the grid. Here u diffuses twice as fast as v. Feed brings fresh u into the system and flushes some v away. The rate k removes a further share of v.</p>
+      <h2 id="part-2">One step.</h2>
+      <p>To estimate ∇² at a cell, multiply its value and the eight surrounding values by the weights below. Add the results. On a uniform patch they cancel exactly.</p>
+      <figure>
+        <table aria-label="Nine-point Laplacian weights"><tbody>{[[.05,.2,.05],[.2,-1,.2],[.05,.2,.05]].map(row=><tr>{row.map(n=><td>{n.toFixed(2)}</td>)}</tr>)}</tbody></table>
+        <figcaption class="caption">Fig. 02 / The centre loses what the four sides and four corners contribute. The nine weights sum to zero.</figcaption>
+      </figure>
+      <p>For a time step of one, let lu and lv be the weighted sums for u and v. Read both from the old grid and write the new values to a separate grid.</p>
+      <pre class="code"><span class="label">JavaScript / Δt = 1</span>{'const r = u * v * v\nconst a = 0.16 * lu - r\nconst b = 0.08 * lv + r\nnextU = u + a + F * (1 - u)\nnextV = v + b - (F + k) * v'}</pre>
+      <p>Swap the grids only after every cell has been updated. Otherwise, a cell can read a neighbour that is already one step ahead, and the loop order can change the result.</p>
+      <h2 id="part-3">Two outcomes.</h2>
+      <p>Look at the gaps in the first image. Most of the bright spots are separated by a dark channel. In the second image, bright regions stretch around those gaps and join into winding bands.</p>
+      <p>Neither equation draws a line. The patterns record where the reaction could keep going as the two chemicals spread at different speeds. Try following a single dark channel and notice where the breaks appear.</p>
+      <Action href="/lab/reaction-diffusion/">Explore Emergence</Action>
+      <h2 id="part-4">References.</h2>
+      <ol>
+        <li>J. E. Pearson, “Complex Patterns in a Simple System.” Science 261, 189–192 (1993).</li>
+        <li>MIT, The Gray–Scott Model of Reaction Diffusion. Interactive model and equations.</li>
+      </ol>
+    </article>
+  </div>
+  <section class="wrap block"><h2>Related notes.</h2><NoteRows/></section>
+</Base>
+<style>
+  .reading {display:grid;grid-template-columns:minmax(0,1fr);gap:3rem}
+  .opening,article {max-width:41rem;width:100%;justify-self:center}
+  .opening :global(h1) {font-size:var(--section-size)}
+  .byline,.pair {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem}
+  .byline {border-top:1px solid var(--border-decorative);padding-block:1.5rem}
+  .byline span {color:var(--coral-ink)}
+  nav {align-self:start}
+  nav a {display:flex;align-items:center;gap:1rem;font-size:var(--nav-size)}
+  nav span {font:var(--label-size) var(--mono);color:var(--accent-primary)}
+  article p {font:400 var(--article-size)/1.65 var(--reader);color:var(--text-primary)}
+  article h2 {margin:4rem 0 1.3rem}
+  article h2:first-child {margin-top:0}
+  article :is(figure,.formula,pre) {margin-block:2.25rem}
+  article :global(.art) {border-radius:4px 4px 0 0}
+  .pair {padding:.75rem 0;color:var(--jade-radiant);background:var(--obsidian-forest);justify-content:space-around}
+  figcaption {margin-top:1rem}
+  .formula {border-left:3px solid var(--accent-primary)}
+  table {border-spacing:3px;margin-inline:auto;width:min(16rem,100%);font:var(--label-size) var(--mono);text-align:center;table-layout:fixed}
+  td {background:var(--neutral-100);height:4.5rem}
+  td:nth-child(2),tr:nth-child(2) td {background:var(--jade-mist)}
+  tr:nth-child(2) td:nth-child(2) {color:white;background:var(--neutral-950)}
+  li {margin-bottom:1.25rem}
+  @container (min-width:68rem) {
+    .reading {grid-template-columns:minmax(0,1fr) minmax(0,41rem) minmax(0,1fr);gap:4rem 2rem}
+    .opening,article {grid-column:2}
+    nav {grid-row:2;grid-column:1;position:sticky;top:7rem}
+  }
+</style>

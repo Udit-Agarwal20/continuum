@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/BaseLayout.astro';
+import Intro from '../components/Intro.astro';
+import Art from '../components/Art.astro';
+import Action from '../components/Action.astro';
+import Row from '../components/Row.astro';
+import {snapshot} from '../data/now';
+---
+<Base title="Now">
+  <div class="wrap coral">
+    <div class="split">
+      <Intro label="Udit Agarwal / Now" title="Now." description={snapshot.intro}>
+        <p class="label update">Last updated / {snapshot.updated}</p>
+      </Intro>
+      <Art name="seeds"/>
+    </div>
+    {snapshot.sections.map(({title,paragraphs},i)=>
+      <Row label={'0'+(i+1)+' / '+['Study','Projects','Questions','Research'][i]} title={title}>
+        {paragraphs.map(p=><p>{p}</p>)}
+      </Row>)}
+    <nav><Action href="/about/">About me</Action><Action href="/work/">Selected work</Action></nav>
+  </div>
+</Base>
+<style>
+  .update {margin-top:2rem}
+  nav {display:flex;flex-wrap:wrap;gap:.5rem 2rem;border-top:1px solid var(--border-decorative);padding-block:3rem}
+  .split {position:relative}
+  @container (max-width:44.99rem){
+    .split :global(.art) {position:absolute;right:0;top:5.7rem;width:min(21vw,6rem)}
+    .split :global(h1) {padding-right:24vw}
+  }
+</style>

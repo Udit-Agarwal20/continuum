@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/BaseLayout.astro';
+import Intro from '../../components/Intro.astro';
+import Action from '../../components/Action.astro';
+import Filters from '../../components/Filters.astro';
+import Art from '../../components/Art.astro';
+import Contribution from '../../components/Contribution.astro';
+import {projects} from '../../data/portfolio';
+---
+<Base title="Selected work">
+  <div class="wrap bottom">
+    <Intro label="Work / Index" title="Selected work." description="I use software engineering and AI to build tools people can put to work, from a searchable handbook to a bridal design gallery."/>
+    <Filters names={['All','AI','Engineering','Client work','Open source']}/>
+    {projects.map((project,i)=><article class:list={['split','featured',{gold:i}]} data-category={i?'Client work':'AI|Engineering'}>
+      <Art name={project.art} caption={i?'02 / Radial symmetry':'01 / Vector space'}/>
+      <div>
+        <p class="label">{project.category}</p>
+        <h2>{project.title}</h2>
+        <p class="lead">{project.summary}</p>
+        <Action href={project.href} solid>Read case study<span class="sr-only"> {project.title}</span></Action>
+      </div>
+    </article>)}
+    <section data-category="Engineering">
+      <h2>More projects.</h2>
+      <div class="other"><h3>MistakeLoop</h3><p>An offline study app that turns mistakes into spaced practice and keeps recognition on the device.</p><span class="label">TypeScript / IndexedDB</span></div>
+      <div class="other"><h3>CrewGrid</h3><p>A team finder for hackathons with checks for simultaneous requests to join a team.</p><Action href="https://github.com/Udit-Agarwal20/CrewGrid">React / Next.js</Action></div>
+    </section>
+    <section data-category="Open source"><h2>Open source.</h2><Contribution/></section>
+  </div>
+</Base>
+<style>
+  .featured {padding-top:calc(var(--section-space)*.58)}
+  .featured+.featured {padding-top:calc(var(--section-space)*.83)}
+  .featured h2 {margin:1rem 0;font:600 var(--project-size)/1.2 var(--ui);letter-spacing:-.02em}
+  .featured .lead {margin-bottom:1.5rem;max-width:27rem}
+  h2 {margin:var(--section-space) 0 3rem}
+  .other {display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;padding-block:2rem;align-items:center;border-top:1px solid var(--border-decorative)}
+  .other h3 {font-size:var(--subheading-size)}
+  @container (min-width:45rem) {
+    .featured {grid-template-columns:1.22fr 1fr}
+    .featured.gold {grid-template-columns:1fr 1.22fr}
+    .gold :global(.art) {order:2}
+    .other {grid-template-columns:1fr 1.6fr 1fr;gap:2rem}
+    .other>:last-child {justify-self:end}
+  }
+</style>

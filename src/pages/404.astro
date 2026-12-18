@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/BaseLayout.astro';
+import Intro from '../components/Intro.astro';
+import Action from '../components/Action.astro';
+import Art from '../components/Art.astro';
+---
+<Base title="Page not found" dark>
+  <div class="wrap split">
+    <Intro label="404 / Page not found" title="A little off trajectory." description="The page you’re looking for may have moved or may not exist.">
+      <Action solid href="/">Return home</Action>
+    </Intro>
+    <Art name="trajectory" eager/>
+  </div>
+</Base>
+<style>
+  .split {min-height:calc(100svh - var(--header));padding-bottom:2rem}
+  .split :global(.page-intro) {max-width:30rem}
+  .split :global(.art) {max-width:40.625rem}
+  @container (max-width:44.99rem){.split {gap:0}}
+</style>
