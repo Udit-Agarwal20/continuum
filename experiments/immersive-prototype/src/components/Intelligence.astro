@@ -1,0 +1,46 @@
+---
+import {nodes,edges} from '../scene/geometry';
+import {topics} from '../data/topics';
+---
+<section class="scene mind" id="intelligence" aria-labelledby="mind-title">
+  <div class="wrap mind-grid">
+    <div class="thought">
+      <p class="label chapter">03 / Artificial intelligence</p>
+      <h2 id="mind-title" tabindex="-1">Understanding intelligent systems.</h2>
+      <p class="lead">Exploring how information is represented, retrieved and transformed into useful intelligence.</p>
+      <div id="definition" aria-live="polite">
+        <p class="label">01 / {topics[0][1]}</p>
+        <h3>{topics[0][0]}</h3>
+        <p>{topics[0][2]}</p>
+      </div>
+      <details class="topics">
+        <summary>View as a list</summary>
+        <dl>{topics.map(([title,status,description])=><><dt>{title} · {status}</dt><dd>{description}</dd></>)}</dl>
+      </details>
+    </div>
+    <figure class="plate network">
+      <figcaption class="label">Fig. 003 / Knowledge network</figcaption>
+      <svg class="rest" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        {edges.map(([a,b])=><line x1={nodes[a!]![0]*100} y1={nodes[a!]![1]*100} x2={nodes[b!]![0]*100} y2={nodes[b!]![1]*100}/>)}
+      </svg>
+      <div class="constellation">
+        {topics.map(([name,status,description],i)=><button type="button" disabled data-description={description} data-status={status}
+          aria-label={name+', '+status} aria-pressed={i===0?'true':'false'} aria-controls="definition"
+          style={'left:'+nodes[i]![0]*100+'%;top:'+nodes[i]![1]*100+'%'}>
+          <i></i><span>{name}</span>
+        </button>)}
+      </div>
+    </figure>
+  </div>
+</section>
+<script>
+  const buttons=document.querySelectorAll<HTMLButtonElement>('.network button');
+  const definition=document.querySelector('#definition')!;
+  buttons.forEach(button=>button.disabled=false);
+  buttons.forEach((button,i)=>button.addEventListener('click',()=>{
+    buttons.forEach(other=>other.setAttribute('aria-pressed',String(button===other)));
+    definition.children[0]!.textContent='0'+(i+1)+' / '+button.dataset.status;
+    definition.children[1]!.textContent=button.textContent!.trim();
+    definition.children[2]!.textContent=button.dataset.description!;
+  }));
+</script>

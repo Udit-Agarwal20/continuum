@@ -1,0 +1,21 @@
+---
+import {stages,pipeline} from '../scene/geometry';
+import Files from '@lucide/astro/icons/files';
+import Rows from '@lucide/astro/icons/rows-3';
+import Grid from '@lucide/astro/icons/grid-3x3';
+import Layers from '@lucide/astro/icons/layers';
+import Search from '@lucide/astro/icons/search';
+import Message from '@lucide/astro/icons/message-square-text';
+const icons=[Files,Rows,Grid,Layers,Search,Message];
+---
+<figure id="figure-work" class="plate flow" data-surface="dark">
+  <figcaption class="label">Fig. 002 / Retrieval pipeline</figcaption>
+  <svg class="rest" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    {[-2,-1,0,1,2].map(i=><path d={'M17 29.5 Q34 '+(29.5+i)+' 50 29.5 T83 29.5 C'+(96+i)+' 29.5 '+(96+i)+' 70.5 83 70.5 Q66 '+(70.5+i)+' 50 70.5 T17 70.5'}/>)}
+  </svg>
+  <ol class="stations">
+    {stages.map((s,i)=>{const Icon=icons[i]!;return <li style={'left:'+pipeline[i]![0]*100+'%;top:'+pipeline[i]![1]*100+'%'}>
+      <i><Icon aria-hidden="true"/></i><span>{s}</span>
+    </li>})}
+  </ol>
+</figure>

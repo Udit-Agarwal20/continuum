@@ -1,0 +1,41 @@
+---
+import Play from '@lucide/astro/icons/play';
+---
+<button class="motion" type="button" data-motion-toggle aria-label="Motion" aria-pressed="false">
+  <span class="moving"><i aria-hidden="true"></i>Motion</span>
+  <span class="paused"><Play size={14} aria-hidden="true" />Still</span>
+</button>
+<script>
+  const root = document.documentElement;
+  const controls = document.querySelectorAll<HTMLButtonElement>('[data-motion-toggle]');
+  const media = matchMedia('(prefers-reduced-motion: reduce)');
+  const key = 'continuum:motion';
+  let choice: string | null = null;
+  try { choice = localStorage.getItem(key); } catch { /* Storage is optional. */ }
+
+  function update() {
+    const on = choice === 'motion' || (choice !== 'still' && !media.matches);
+    root.dataset.motion = on ? 'motion' : 'still';
+    controls.forEach(button => {
+      button.setAttribute('aria-label', on ? 'Motion' : 'Motion, Still mode');
+      button.setAttribute('aria-pressed', String(on));
+      button.title = on ? 'Switch to still mode' : 'Allow motion';
+    });
+  }
+  controls.forEach(button => button.addEventListener('click', () => {
+    choice = root.dataset.motion === 'motion' ? 'still' : 'motion';
+    try { localStorage.setItem(key, choice); } catch { /* Keep page-level state. */ }
+    update();
+  }));
+  media.addEventListener('change', update);
+  update();
+</script>
+<style>
+  @media (scripting: none) { .motion { display: none; } }
+  .motion { min-inline-size: 4.125rem; font: inherit; }
+  .motion span { align-items: center; gap: .45rem; }
+  .motion i { width: .55rem; height: .85rem; border-inline: .1rem solid var(--accent-primary); }
+  .motion svg { color: var(--accent-primary); }
+  .motion[aria-pressed="true"] .paused, .motion[aria-pressed="false"] .moving { display: none; }
+  .motion span { display: flex; }
+</style>

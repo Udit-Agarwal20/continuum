@@ -1,0 +1,18 @@
+:root {
+  --press: 100ms;
+  --hover: 160ms;
+  --underline: 180ms;
+  --navigation: 200ms;
+  --project: 240ms;
+  --dialog: 240ms;
+  --page: 300ms;
+  --reveal: 600ms;
+  --morph: 1200ms;
+  --ambient: 20s;
+}
+[data-motion="motion"] :is(a, button):is(:hover, :focus-visible) {
+  transition: color var(--hover), background-color var(--hover), border-color var(--hover), translate var(--press) var(--ease-out);
+}
+[data-motion="motion"] :is(a, button):active { translate: 0 1px; }
+[data-motion="motion"] dialog[open] { animation: enter var(--dialog) var(--ease-out); }
+@keyframes enter { from { transform: translateY(-.5rem); } }

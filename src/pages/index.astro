@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Origin from '../components/sections/Origin.astro';
+---
+<BaseLayout>
+  <Origin />
+  <section id="preview" class="wrap" aria-labelledby="preview-title" tabindex="-1">
+    <h2 id="preview-title" class="label">Early preview</h2>
+    <p>The Origin and its illustration, <em>The Field of Inquiry</em>, are available now. Work, Lab, Notes and About are still in development.</p>
+    <a href="#main">Back to the top ↑</a>
+  </section>
+</BaseLayout>
+
+<style>
+  #preview { border-top: 1px solid var(--border-decorative); padding-block: 2rem; }
+  h2, a { color: var(--accent-primary); }
+  p { max-width: var(--measure); color: var(--text-secondary); }
+  a { display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: .25em; }
+</style>

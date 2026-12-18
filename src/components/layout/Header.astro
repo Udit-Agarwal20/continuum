@@ -1,0 +1,93 @@
+---
+import X from '@lucide/astro/icons/x';
+import MenuLinks from './MenuLinks.astro';
+import Motion from '../interactive/Motion.astro';
+import { navigation } from '../../data/navigation';
+import { profile } from '../../data/profile';
+---
+<header data-surface="dark">
+  <div class="bar wrap">
+    <a href="/" class="mark" aria-label={`ua. — ${profile.name} home`}>ua<span>.</span></a>
+    <nav aria-label="Primary">
+      {navigation.slice(0,2).map(({ href, label }) =>
+        <a class="nav-link" href={href}>{label}</a>
+      )}
+    </nav>
+    <div class="tools">
+      <Motion />
+      <a class="preview" href="#preview">Early preview</a>
+      <button type="button" id="menu" aria-haspopup="dialog" aria-controls="mobile-menu">
+        Menu<span class="bars" aria-hidden="true"></span>
+      </button>
+      <noscript>
+        <details>
+          <summary>Menu</summary>
+          <div class="fallback"><MenuLinks /></div>
+        </details>
+      </noscript>
+    </div>
+  </div>
+  <dialog id="mobile-menu" aria-label="Navigation">
+    <div class="bar">
+      <a class="mark" href="/" aria-label={`ua. — ${profile.name} home`}>ua<span>.</span></a>
+      <form method="dialog"><button autofocus>Close<X size={20} aria-hidden="true" /></button></form>
+    </div>
+    <MenuLinks />
+    <Motion />
+  </dialog>
+</header>
+<script>
+  const trigger = document.querySelector<HTMLButtonElement>('#menu')!;
+  const dialog = document.querySelector<HTMLDialogElement>('#mobile-menu')!;
+  const menuVisible = () => trigger.getClientRects().length > 0;
+  new ResizeObserver(() => {
+    if (!menuVisible() && dialog.open) dialog.close();
+  }).observe(trigger);
+  trigger.addEventListener('click', () => dialog.showModal());
+  dialog.addEventListener('click', event => {
+    if (event.target instanceof Element && event.target.closest('a')) dialog.close();
+  });
+  dialog.addEventListener('close', () => {
+    if (menuVisible() && !document.activeElement?.matches('#main,#field,#preview')) trigger.focus({ preventScroll: true });
+  });
+</script>
+<style>
+  header { position: sticky; inset-block-start: 0; z-index: 5; background: var(--background); }
+  .bar { display: flex; align-items: center; justify-content: space-between; min-height: var(--header); gap: .5rem; border-bottom: 1px solid var(--border-decorative); }
+  .bar, dialog { font: 500 var(--nav-size)/1.4 var(--ui); }
+  .mark { display: inline-flex; align-items: center; letter-spacing: -.075em; font: 400 2.5rem/1 var(--reader); padding-block-start: .0625rem; min-width: 2.75rem; }
+  .mark span { color: var(--accent-primary); margin-inline-start: .09em; transform: translateY(-.47em); }
+  .tools, .preview, button, nav, .nav-link, summary { display: flex; align-items: center; }
+  nav, .preview { display: none; }
+  .tools { gap: clamp(.5rem, 5vw, .8125rem); }
+  button, summary { gap: .45rem; padding-inline: .45rem; }
+  .bars { width: 1.25rem; height: .625rem; border-block: .1rem solid currentColor; }
+  .preview { height: 3rem; padding-inline: 1rem; font: 600 var(--button-size) var(--ui); gap: .5rem; border: 1px solid var(--border-functional); border-radius: var(--radius-action); }
+  .preview:hover { border-color: var(--accent-primary); }
+  .nav-link { padding-inline: .6875rem; margin-inline: -.6875rem; letter-spacing: .01em; }
+  .nav-link:hover { text-decoration: underline; text-underline-offset: .4em; }
+  dialog, .fallback { color: var(--text-primary); background: var(--background); padding: 0 var(--edge) 2rem; }
+  dialog { border: 0; width: 100%; max-width: none; height: 100dvh; max-height: 100dvh; margin: 0; }
+  dialog::backdrop { background: var(--background); }
+  .fallback { position: absolute; inset: 100% 0 auto; overflow: auto; max-height: calc(100dvh - var(--header)); }
+  @media (scripting: none) { #menu { display: none; } }
+  @container (min-width: 45rem) {
+    nav, .preview { display: flex; }
+    #menu, details { display: none; }
+    nav { gap: 1.5rem; }
+    .tools { gap: 2rem; }
+  }
+  @container (min-width: 68rem) {
+    .mark { font-size: 3rem; min-width: 3.5rem; }
+    .mark span { transform: none; }
+    nav { gap: 2.5rem; }
+  }
+  @container (max-width: 18rem) {
+    .bar { flex-wrap: wrap; }
+    .bar, .tools { gap: .25rem; }
+    .tools { flex-wrap: wrap; }
+    .bar .mark { font-size: 1.75rem; }
+    button, summary { padding-inline: 0; }
+    dialog { padding-inline: 5vw; }
+  }
+</style>

@@ -1,0 +1,110 @@
+---
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import X from '@lucide/astro/icons/x';
+import MenuLinks from './MenuLinks.astro';
+import Motion from '../interactive/Motion.astro';
+import { navigation, previewUrl } from '../../data/navigation';
+import { profile } from '../../data/profile';
+---
+<header data-surface="dark">
+  <div class="bar wrap">
+    <a href="#origin" class="mark" aria-label={`ua. — ${profile.name} home`}>ua<span>.</span></a>
+    <nav aria-label="Primary">
+      {navigation.map(({ key, label }) =>
+        key === 'work' ? <a class="nav-link" href="#work">Work</a> : <a class="nav-link" href={previewUrl(key)} data-preview={key} title={label + ' — Figma preview'}>
+          {label}<span class="sr-only"> (Figma preview)</span>
+        </a>
+      )}
+      {profile.email && <a class="nav-link contact" href={'mailto:'+profile.email}>Contact</a>}
+    </nav>
+    <div class="tools">
+      <Motion />
+      {profile.resume && <a class="resume" href={profile.resume}>Résumé<span class="sr-only"> (PDF)</span><ArrowUpRight class="arrow" aria-hidden="true" /></a>}
+      <button type="button" id="menu" aria-haspopup="dialog" aria-controls="mobile-menu">
+        Menu<span class="bars" aria-hidden="true"></span>
+      </button>
+      <noscript>
+        <details>
+          <summary>Menu</summary>
+          <div class="fallback"><MenuLinks /></div>
+        </details>
+      </noscript>
+    </div>
+  </div>
+  <dialog id="mobile-menu" aria-label="Navigation">
+    <div class="bar">
+      <a class="mark" href="#origin" aria-label={`ua. — ${profile.name} home`}>ua<span>.</span></a>
+      <form method="dialog"><button autofocus>Close<X size={20} aria-hidden="true" /></button></form>
+    </div>
+    <MenuLinks />
+    <Motion />
+  </dialog>
+</header>
+<script>
+  import { navigation, previewUrl } from '../../data/navigation';
+  const trigger = document.querySelector<HTMLButtonElement>('#menu')!;
+  const dialog = document.querySelector<HTMLDialogElement>('#mobile-menu')!;
+  const wide = matchMedia('(min-width: 68em)');
+  const menuVisible = () => trigger.getClientRects().length > 0;
+  function adapt() {
+    // The header can collapse at large text sizes even on a wide screen.
+    const compact = menuVisible();
+    if (!compact && dialog.open) dialog.close();
+    for (const { key } of navigation) {
+      document.querySelectorAll<HTMLAnchorElement>('[data-preview="' + key + '"]').forEach(link => {
+        link.href = previewUrl(key, compact ? 2 : wide.matches ? 0 : 1);
+      });
+    }
+  }
+  adapt();
+  new ResizeObserver(adapt).observe(trigger);
+  wide.addEventListener('change', adapt);
+
+  trigger.addEventListener('click', () => dialog.showModal());
+  dialog.addEventListener('click', event => {
+    if (event.target instanceof Element && event.target.closest('a')) dialog.close();
+  });
+  dialog.addEventListener('close', () => {
+    if (menuVisible() && !document.activeElement?.matches('h1,h2')) trigger.focus({ preventScroll: true });
+  });
+</script>
+<style>
+  header { position: sticky; inset-block-start: 0; z-index: 5; background: var(--background); }
+  .bar { display: flex; align-items: center; justify-content: space-between; min-height: var(--header); gap: .5rem; border-bottom: 1px solid var(--border-decorative); }
+  .bar, dialog { font: 500 var(--nav-size)/1.4 var(--ui); }
+  .mark { display: inline-flex; align-items: center; letter-spacing: -.075em; font: 400 2.5rem/1 var(--reader); padding-block-start: .0625rem; min-width: 2.75rem; }
+  .mark span { color: var(--accent-primary); margin-inline-start: .09em; transform: translateY(-.47em); }
+  .tools, .resume, button, nav, .nav-link, summary { display: flex; align-items: center; }
+  nav, .resume { display: none; }
+  .tools { gap: clamp(.5rem, 5vw, .8125rem); }
+  button, summary { gap: .45rem; padding-inline: .45rem; }
+  .bars { width: 1.25rem; height: .625rem; border-block: .1rem solid currentColor; }
+  .resume { height: 3rem; padding-inline: 1rem; font: 600 var(--button-size) var(--ui); gap: .5rem; border: 1px solid var(--border-functional); border-radius: var(--radius-action); }
+  .resume:hover { border-color: var(--accent-primary); }
+  .nav-link { padding-inline: .6875rem; margin-inline: -.6875rem; letter-spacing: .01em; }
+  .nav-link:hover { text-decoration: underline; text-underline-offset: .4em; }
+  dialog, .fallback { color: var(--text-primary); background: var(--background); padding: 0 var(--edge) 2rem; }
+  dialog { border: 0; width: 100%; max-width: none; height: 100dvh; max-height: 100dvh; margin: 0; }
+  dialog::backdrop { background: var(--background); }
+  .fallback { position: absolute; inset: 100% 0 auto; overflow: auto; max-height: calc(100dvh - var(--header)); }
+  @media (scripting: none) { #menu { display: none; } }
+  @container (min-width: 45rem) {
+    nav, .resume { display: flex; }
+    #menu, details { display: none; }
+    nav { gap: 1.5rem; }
+    .tools { gap: 2rem; }
+  }
+  @container (min-width: 68rem) {
+    .mark { font-size: 3rem; min-width: 3.5rem; }
+    .mark span { transform: none; }
+    nav { gap: 2.5rem; }
+  }
+  @container (max-width: 18rem) {
+    .bar { flex-wrap: wrap; }
+    .bar, .tools { gap: .25rem; }
+    .tools { flex-wrap: wrap; }
+    .bar .mark { font-size: 1.75rem; }
+    button, summary { padding-inline: 0; }
+    dialog { padding-inline: 5vw; }
+  }
+</style>

@@ -1,0 +1,24 @@
+---
+import { navigation, previewUrl } from '../../data/navigation';
+import { profile } from '../../data/profile';
+const links = [
+  { label:'Origin',href:'#origin',hint:'Opening chapter' },
+  { label:'Work',href:'#work',hint:'Selected projects' },
+  { label:'Intelligence',href:'#intelligence',hint:'Knowledge network' },
+  ...navigation.slice(1).map(({ key, label }) => ({ label, href: key === "work" ? "#work" : previewUrl(key, 2), hint: key === "work" ? "Selected work" : "Figma preview" })),
+  { label: 'Résumé', href: profile.resume, hint: 'PDF' },
+  { label: 'Contact', href: 'mailto:' + profile.email, hint: 'Email Udit' },
+].filter(link=>link.href && link.href!=='mailto:');
+---
+<nav aria-label="Mobile">
+  {links.map(({ label, href, hint }, index) =>
+    <a href={href} title={hint}>
+      <span aria-hidden="true">0{index + 1}</span>{label}<span class="sr-only"> ({hint})</span>
+    </a>
+  )}
+</nav>
+<style>
+  nav { margin-block: 1.5rem; }
+  a { display: flex; align-items: center; gap: 1rem; padding-block: 1rem; border-block-end: 1px solid var(--border-decorative); font: 400 min(2.25rem, 10vw + .5rem)/1.15 var(--reader); overflow-wrap: anywhere; }
+  span:first-child { font: var(--label-size) var(--mono); color: var(--accent-primary); }
+</style>

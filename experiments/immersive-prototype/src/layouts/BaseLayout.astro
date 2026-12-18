@@ -1,0 +1,27 @@
+---
+const { variant } = Astro.props;
+import Header from '../components/layout/Header.astro';
+import { profile } from '../data/profile';
+import '../styles/tokens.css';
+import '../styles/typography.css';
+import '../styles/global.css';
+import '../styles/motion.css';
+---
+<!doctype html>
+<html lang="en" data-surface="dark" data-motion="still">
+  <head>
+    <link rel="icon" href="data:," />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{variant === "stage" ? "Immersive Stage" : "Living Editorial"} · {profile.name} · CONTINUUM</title>
+    <meta name="description" content={profile.introduction} />
+    <link rel="preload" href="/fonts/newsreader-standard-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="/fonts/manrope-wght-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+  </head>
+  <body class={variant}>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <slot />
+  </body>
+</html>

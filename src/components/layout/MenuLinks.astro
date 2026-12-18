@@ -1,0 +1,13 @@
+---
+import { navigation } from '../../data/navigation';
+---
+<nav aria-label="Mobile">
+  {navigation.map(({ label, href }, index) =>
+    <a href={href}><span aria-hidden="true">0{index + 1}</span>{label}</a>
+  )}
+</nav>
+<style>
+  nav { margin-block: 1.5rem; }
+  a { display: flex; align-items: center; gap: 1rem; padding-block: 1rem; border-block-end: 1px solid var(--border-decorative); font: 400 min(2.25rem, 10vw + .5rem)/1.15 var(--reader); overflow-wrap: anywhere; }
+  span:first-child { font: var(--label-size) var(--mono); color: var(--accent-primary); }
+</style>

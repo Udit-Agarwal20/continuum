@@ -1,0 +1,68 @@
+@font-face {
+  font-family: Newsreader;
+  src: url('/fonts/newsreader-standard-normal.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Newsreader;
+  src: url('/fonts/newsreader-standard-italic.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Manrope;
+  src: url('/fonts/manrope-wght-normal.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('/fonts/ibm-plex-mono-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* Piecewise linear interpolation through 390, 768 and 1440 at 16px/rem. */
+:root {
+  --name-size: clamp(3.75rem, 2.460317rem + 5.291005vw, 5rem);
+  --statement-size: clamp(2rem, 1.355159rem + 2.645503vw, 2.625rem);
+  --title-size: clamp(3rem, 2.22619rem + 3.174603vw, 3.75rem);
+  --section-size: clamp(2.25rem, 1.47619rem + 3.174603vw, 3rem);
+  --project-size: clamp(1.5rem, 1.242063rem + 1.058201vw, 1.75rem);
+  --subheading-size: clamp(1.25rem, 1.121032rem + 0.529101vw, 1.375rem);
+  --intro-size: clamp(1.125rem, 0.996032rem + 0.529101vw, 1.25rem);
+  --body-size: clamp(1rem, 0.935516rem + 0.26455vw, 1.0625rem);
+  --article-size: clamp(1.125rem, 1.060516rem + 0.26455vw, 1.1875rem);
+  --nav-size: 0.875rem;
+  --button-size: clamp(0.875rem, 0.810516rem + 0.26455vw, 0.9375rem);
+  --caption-size: 0.8125rem;
+  --label-size: 0.75rem;
+  --code-size: clamp(0.8125rem, 0.748016rem + 0.26455vw, 0.875rem);
+  --stat-size: clamp(2.5rem, 1.468254rem + 4.232804vw, 3.5rem);
+}
+@media (min-width: 48em) {
+  :root {
+    --name-size: clamp(5rem, 2.714286rem + 4.761905vw, 7rem);
+    --statement-size: clamp(2.625rem, 1.625rem + 2.083333vw, 3.5rem);
+    --title-size: clamp(3.75rem, 2.321429rem + 2.97619vw, 5rem);
+    --section-size: clamp(3rem, 1.857143rem + 2.380952vw, 4rem);
+    --project-size: clamp(1.75rem, 1.178571rem + 1.190476vw, 2.25rem);
+    --subheading-size: clamp(1.375rem, 1.232143rem + 0.297619vw, 1.5rem);
+    --intro-size: clamp(1.25rem, 1.107143rem + 0.297619vw, 1.375rem);
+    --body-size: clamp(1.0625rem, 0.991071rem + 0.14881vw, 1.125rem);
+    --article-size: clamp(1.1875rem, 1.044643rem + 0.297619vw, 1.3125rem);
+    --nav-size: clamp(0.875rem, 0.803571rem + 0.14881vw, 0.9375rem);
+    --button-size: clamp(0.9375rem, 0.866071rem + 0.14881vw, 1rem);
+    --caption-size: clamp(0.8125rem, 0.741071rem + 0.14881vw, 0.875rem);
+    --label-size: clamp(0.75rem, 0.678571rem + 0.14881vw, 0.8125rem);
+    --code-size: clamp(0.875rem, 0.803571rem + 0.14881vw, 0.9375rem);
+    --stat-size: clamp(3.5rem, 2.357143rem + 2.380952vw, 4.5rem);
+  }
+}
+.label {
+  font: 400 var(--label-size)/1.5 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}

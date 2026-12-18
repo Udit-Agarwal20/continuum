@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/BaseLayout.astro';
+import Origin from '../components/sections/Origin.astro';
+import Pipeline from '../components/Pipeline.astro';
+import Intelligence from '../components/Intelligence.astro';
+import {previewUrl} from '../data/navigation';
+import '../styles/experience.css';
+export function getStaticPaths(){return ['a','b'].map(variant=>({params:{variant}}))}
+const stage=Astro.params.variant==='b';
+const chapters=['Origin','Work','Intelligence'];
+---
+<Base variant={stage?'stage':'editorial'}>
+  <nav class="chapters" aria-label="Chapters">
+    {chapters.map((name,i)=><a href={'#'+name.toLowerCase()}>
+      <span>0{i+1}</span> <b>{name}</b>
+    </a>)}
+    <i aria-hidden="true"></i>
+  </nav>
+  {stage&&<div class="instrument" aria-hidden="true">
+    <svg viewBox="0 0 700 640" fill="none" stroke="currentColor" stroke-width=".8">
+      <g opacity=".12">
+        <circle cx="350" cy="320" r="293" stroke-dasharray="1 5"/>
+        <ellipse cx="350" cy="320" rx="359" ry="217" transform="rotate(-32 350 320)"/>
+        <ellipse cx="350" cy="320" rx="310" ry="301" stroke-dasharray="1 14"/>
+      </g>
+      <g opacity=".41">
+        {Array.from({length:120},(_,i)=><path d={'M350 8v'+(i%10?3:11)} transform={'rotate('+i*3+' 350 320)'}/>)}
+        {[[7,5],[693,5],[7,635],[693,635]].map(([x,y])=><path d="M-6 0H6M0 -6V6" transform={'translate('+x+' '+y+')'}/>)}
+      </g>
+    </svg>
+    <span>01 / Streamlines</span><span>ψ (x, y)</span>
+  </div>}
+  <canvas aria-hidden="true"></canvas>
+  <main id="main" tabindex="-1">
+    <Origin stage={stage} />
+    <section class="scene work" id="work" data-surface={stage?'dark':'light'} aria-labelledby="work-title">
+      <div class="wrap work-grid">
+        <div class="work-heading">
+          <p class="label chapter">02 / Selected work</p>
+          <h2 id="work-title" tabindex="-1">From ideas to systems.</h2>
+          <p class="lead">A selection of projects that explore intelligence, solve practical problems and turn ideas into working systems.</p>
+        </div>
+        {!stage&&<Pipeline />}
+        <article class="nova">
+          <p class="label">01 / AI + document intelligence</p>
+          <h3>NovaPay HR Policy Assistant</h3>
+          <p>A retrieval-augmented assistant that answers HR questions using passages from policy documents.</p>
+          <p class="stack">Python 3.11 · PyPDF · ChromaDB</p>
+          <details>
+            <summary>Pipeline details</summary>
+            <p>50 document pages became 100 text chunks with 384-dimensional embeddings. Semantic retrieval finds ten candidates before lexical reranking.</p>
+          </details>
+          {stage&&<button type="button" class="study" aria-controls="figure-work" aria-pressed="true">Retrieval diagram</button>}
+          <a class="case" href={import.meta.env.PUBLIC_REVIEW_FILE ? 'https://www.figma.com/proto/' + import.meta.env.PUBLIC_REVIEW_FILE + '/CONTINUUM?node-id=21-12950' : undefined}>View case study ↗<span class="sr-only"> NovaPay in Figma</span></a>
+        </article>
+        <article class="studio">
+          <div>
+            <p class="label">02 / Client website development</p>
+            <h3>Chanchal Mehndi Studio</h3>
+            <p>I translated the studio’s requirements into a website for prospective clients.</p>
+            {stage&&<button type="button" class="study" aria-controls="figure-work" aria-pressed="false">Radial study</button>}
+          <a class="case" href={import.meta.env.PUBLIC_REVIEW_FILE ? 'https://www.figma.com/proto/' + import.meta.env.PUBLIC_REVIEW_FILE + '/CONTINUUM?node-id=21-13634' : undefined}>View case study ↗<span class="sr-only"> Chanchal in Figma</span></a>
+          </div>
+          <svg viewBox="0 0 530 222" fill="none" stroke="currentColor" aria-hidden="true">
+            {[65,265,465].map((x,i)=><g transform={'translate('+x+' 111) scale('+(i===1?1:.55)+')'}>
+              {[34,66,99].map(r=><circle r={r} stroke-dasharray={r===66?'2 7':undefined}/>)}
+              {Array.from({length:12},(_,k)=><g transform={'rotate('+k*30+')'}>
+                <path d="M0 28 Q-35 61 0 102 Q35 61 0 28 Z M0 43 Q-17 58 0 90 Q17 58 0 43 Z"/>
+                <circle cy="18" r="2" fill="currentColor"/>
+              </g>)}
+            </g>)}
+          </svg>
+        </article>
+        {stage&&<Pipeline />}
+        <a class="case all" href={previewUrl('work')}>Explore all work ↗<span class="sr-only"> in Figma</span></a>
+      </div>
+    </section>
+    <Intelligence/>
+  </main>
+</Base>
+<script>
+  import '../scene/host';
+</script>
