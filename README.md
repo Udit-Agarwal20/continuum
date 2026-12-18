@@ -1,6 +1,6 @@
 # CONTINUUM · Udit Agarwal
 
-[Private repository](https://github.com/Udit-Agarwal20/continuum) · [Deployment](docs/DEPLOYMENT.md) · [Status](docs/IMPLEMENTATION_STATUS.md)
+[Live early preview](https://continuum-weld-nine.vercel.app/) · [Private repository](https://github.com/Udit-Agarwal20/continuum) · [Deployment](docs/DEPLOYMENT.md) · [Status](docs/IMPLEMENTATION_STATUS.md)
 
 The public early preview contains **01 / The Origin** and three responsive compositions of *The Field of Inquiry*. Its navigation stays within the published page. The static build has no environment requirements. The remaining chapters await approval.
 
